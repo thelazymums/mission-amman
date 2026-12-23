@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission Amman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday game: light, warm, one line at a time, never a wall of text
+   IDEA a story played in a WhatsApp-like thread, under Amman's white hills at dusk
+   PICTURE Amman skyline (limestone houses, Citadel columns) with the 5 mission stops along it
+   COLOUR white ground, dusk sky orange-red, limestone houses, Jordan-flag green for her lines and red for errors
+   TYPE Noto Naskh Arabic for dialogue, Readex Pro for interface
+   LAYOUT scene band with stops on top, then the thread and her reply card; same order on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#1b1a1f,#f3efe8);--soft:light-dark(#6c6870,#a9a3ad);--npc:light-dark(#f4eee4,#24252d);--me:light-dark(#007a3d,#0f9a52);--line:light-dark(#e6ddd0,#33343d);--red:light-dark(#ce1126,#ff6b78);--mid:light-dark(#b8700a,#f2ae4b);--ok:light-dark(#007a3d,#3fd287)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+.scene{position:relative;height:clamp(170px,26vw,250px);overflow:hidden;background:linear-gradient(#f7b267,#e0703f 70%,#c2532f)}
+:root[data-theme=dark] .scene{background:linear-gradient(#1d2547,#5a3a5e 70%,#8a4a45)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene{background:linear-gradient(#1d2547,#5a3a5e 70%,#8a4a45)}}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;top:12px;left:max(4vw,14px);right:max(4vw,14px);display:flex;justify-content:space-between;align-items:start;gap:10px;color:#fff}
+.hud h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 1px 8px #0004}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
+.pill{background:#0006;backdrop-filter:blur(4px);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.stops{display:flex;gap:6px;padding:12px max(4vw,14px);overflow-x:auto;border-bottom:1px solid var(--line);scroll-snap-type:x mandatory}
+.stop{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Readex Pro",sans-serif;cursor:pointer}
+.stop .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--npc);font-size:13px}
+.stop .ar{font-family:"Noto Naskh Arabic",serif;font-size:18px}
+.stop.on{border-color:var(--me)}.stop.on .n{background:var(--me);color:#fff}
+.stop.done .n{background:var(--ok);color:#fff}
+.stop:disabled{opacity:.4;cursor:default}
+.stars{color:#e8a317;font-size:13px;letter-spacing:1px}
+main{max-width:680px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+.intro{color:var(--soft);font-size:15px;margin:4px 0 16px;text-align:center}
+.thread{display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
+.b{max-width:88%;padding:10px 14px;border-radius:18px;position:relative}
+.b:last-child{animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.b{animation:none}}
+.b.npc{align-self:flex-start;background:var(--npc);border-bottom-left-radius:6px}
+.b.me{align-self:flex-end;background:var(--me);color:#fff;border-bottom-right-radius:6px}
+.who{font-size:13px;color:var(--soft);margin-bottom:2px}
+.b.me .who{color:#ffffffcc;text-align:end}
+.say{font:700 24px/1.7 "Noto Naskh Arabic",serif;direction:rtl;text-align:right;margin:0}
+.fr{font-size:14px;color:var(--soft);margin:4px 0 0;display:none}
+.b.me .fr{color:#ffffffd9}
+.b.show .fr{display:block}
+.tools{display:flex;gap:6px;margin-top:4px}
+.ic{min-height:34px;min-width:34px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px "Readex Pro",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.ic svg{width:16px;height:16px}
+.card{margin-top:16px;border:2px solid var(--me);border-radius:20px;padding:16px;display:grid;gap:12px;background:var(--bg)}
+.card h2{margin:0;font-size:18px;color:var(--me)}
+.target{font:700 clamp(26px,6vw,34px)/1.7 "Noto Naskh Arabic",serif;direction:rtl;text-align:center;margin:0}
+.choices{display:grid;gap:10px}
+.choice{text-align:right;direction:rtl;font:700 22px/1.6 "Noto Naskh Arabic",serif;padding:10px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--npc);color:var(--ink);cursor:pointer;min-height:44px}
+.choice small{display:block;direction:ltr;text-align:left;font:400 14px "Readex Pro",sans-serif;color:var(--soft)}
+.choice:hover{border-color:var(--me)}
+textarea{width:100%;min-height:64px;font:500 22px/1.6 "Noto Naskh Arabic",serif;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:48px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px "Readex Pro",sans-serif;cursor:pointer}
+.btn.go{background:var(--me);border-color:var(--me);color:#fff;font-weight:700}
+.btn.live{background:var(--red);border-color:var(--red);color:#fff}
+.words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;direction:rtl}
+.w{font:700 22px/1.5 "Noto Naskh Arabic",serif;padding:0 10px;border-radius:8px;border:2px solid}
+.w.g{color:var(--ok);border-color:var(--ok)}.w.a{color:var(--mid);border-color:var(--mid)}.w.r{color:var(--red);border-color:var(--red)}
+.verdict{text-align:center;font-weight:700;margin:0}
+.next{margin-top:16px}
+.win{margin-top:18px;text-align:center;border-radius:20px;padding:22px 16px;background:var(--npc);display:grid;gap:8px}
+.win b.big{font-size:30px;line-height:1.1}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(92vw,460px);margin:0;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;box-shadow:0 6px 20px #0003;z-index:5}
+.wd{font:700 30px/1.6 "Noto Naskh Arabic",serif}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="false">
+  <svg id="sky" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 250" aria-label="Amman au coucher du soleil"></svg>
+  <div class="hud">
+    <h1>Mission Amman</h1>
+    <div class="pills"><span class="pill" id="pts">0 point</span><span class="pill" id="streak">Série : 0 jour</span></div>
+  </div>
+</div>
+<nav class="stops" id="stops" aria-label="Épisodes"></nav>
+<main>
+  <p class="intro" id="intro"></p>
+  <div class="thread" id="thread"></div>
+  <div id="action"></div>
+  <p class="toast" id="toast" role="status" hidden></p>
+</main>
+
+<script>
+{
+const E=[
+{ar:"التَّكْسي",fr:"L'arrivée",intro:"Tu viens d'atterrir à Amman. Un taxi jaune t'attend.",word:["تِكْرَمي","« avec plaisir », dit à une femme (تِكْرَم à un homme)"],L:[
+ ["npc","أبو خالد","أَهْلا وْسَهْلا! وين بِدِّك تْروحي؟","Bienvenue ! Tu veux aller où ?"],
+ ["me","بِدّي أَروح عَجَبَل عَمّان، لَوْ سَمَحِت","Je voudrais aller à Jabal Amman, s'il vous plaît."],
+ ["npc","أبو خالد","تِكْرَمي! أَوَّل مَرَّة بِالأُرْدُن؟","Avec plaisir ! C'est ta première fois en Jordanie ?"],
+ ["me",[["آه، أَوَّل مَرَّة","Oui, c'est la première fois."],["لأ، جيت قَبِل","Non, je suis déjà venue."]]],
+ ["npc","أبو خالد","يا هَلا! بْتِحْكي عَرَبي مْنيح!","Oh ! Tu parles bien arabe !"],
+ ["me","شُكْرًا، بَسّ شْوَيّ شْوَيّ","Merci, mais juste un tout petit peu."],
+ ["npc","أبو خالد","وْصِلْنا! نَوَّرْتي الأُرْدُن","On est arrivés ! Tu illumines la Jordanie."]]},
+{ar:"الفَلافِل",fr:"Le falafel",intro:"Il est tard, tu as faim. Une petite échoppe de falafel est encore ouverte.",word:["يِسْلَمو إيدَيْك","« merci », mot à mot : bénies soient tes mains"],L:[
+ ["npc","البيّاع","أَهْلين! شو بِدِّك؟","Bonsoir ! Qu'est-ce que tu veux ?"],
+ ["me","بِدّي ساندْويشْتين فَلافِل لَوْ سَمَحِت","Je voudrais deux sandwichs falafel, s'il vous plaît."],
+ ["npc","البيّاع","بِدِّك حارّ وَلّا لأ؟","Tu veux piquant ou pas ?"],
+ ["me",[["آه، شْوَيّ حارّ","Oui, un peu piquant."],["لأ، بَلا حارّ","Non, sans piquant."]]],
+ ["npc","البيّاع","إِشي ثاني؟","Autre chose ?"],
+ ["me","لأ، بَسّ هيك. قَدّيش؟","Non, c'est tout. Ça fait combien ?"],
+ ["npc","البيّاع","دينار وْنُصّ. صَحْتين!","Un dinar et demi. Bon appétit !"]]},
+{ar:"الجيران",fr:"La voisine",intro:"Le lendemain matin, quelqu'un frappe à ta porte.",word:["تِسْلَمي","« merci », dit à une femme"],L:[
+ ["npc","أم أحمد","مَرْحَبا حَبيبْتي! إِنْتِ الجارَة الجْديدَة؟","Bonjour ma chérie ! C'est toi la nouvelle voisine ?"],
+ ["me","آه، أَنا ساكْنَة هون مِن مْبارِح","Oui, j'habite ici depuis hier."],
+ ["npc","أم أحمد","يا أَهْلا! عِنْدِك وْلاد؟","Bienvenue ! Tu as des enfants ?"],
+ ["me",[["آه، عِنْدي وَلَد","Oui, j'ai un garçon."],["آه، عِنْدي بِنْت","Oui, j'ai une fille."]]],
+ ["npc","أم أحمد","الله يْخَلّيلِك ياه! تَعالي اشْرَبي عِنّا قَهْوَة","Que Dieu te le garde ! Viens boire un café chez nous."],
+ ["me","تِسْلَمي، أَكيد!","Merci, avec plaisir !"]]},
+{ar:"السّوق",fr:"Le souk",intro:"Tu vas au marché acheter des légumes pour ce soir.",word:["مِشان عْيونِك","« pour tes beaux yeux » : on te fait une faveur"],L:[
+ ["npc","البيّاع","تْفَضَّلي يا خالْتي!","Je vous en prie, tante !"],
+ ["me","قَدّيش كيلو البَنَدورَة؟","Combien le kilo de tomates ?"],
+ ["npc","البيّاع","الكيلو بِنُصّ دينار","Le kilo est à un demi-dinar."],
+ ["me",[["ماشي، عْطيني كيلو","D'accord, donnez-m'en un kilo."],["غالي! خَلّيها بِرُبُع","C'est cher ! Faites-le à un quart."]]],
+ ["npc","البيّاع","مِشان عْيونِك!","Pour tes beaux yeux !"],
+ ["me","يِسْلَمو، الله يْعْطيك العافْية","Merci, que Dieu vous donne la force."]]},
+{ar:"المَنْسَف",fr:"Le dîner",intro:"Oum Ahmad t'invite à dîner. Ça sent très bon.",word:["عَلى قَلْبِك","la réponse à « صَحْتين » : sur ton cœur"],L:[
+ ["npc","أم أحمد","أَهْلا وْسَهْلا، تْفَضَّلي!","Bienvenue, entre !"],
+ ["me","الله يْخَلّيكي، البيت كْتير حِلو","Merci, la maison est très belle."],
+ ["npc","أم أحمد","هاد مَنْسَف، أَكْلِتْنا الأُرْدُنِيّة. ذوقي!","C'est un mansaf, notre plat jordanien. Goûte !"],
+ ["me",[["زاكي كْتير!","C'est délicieux !"],["أَطْيَب مَنْسَف أَكَلْتُه!","Le meilleur mansaf que j'aie mangé !"]]],
+ ["npc","أم أحمد","صَحْتين وْعافْية!","Bon appétit et bonne santé !"],
+ ["me","عَلى قَلْبِك!","À toi aussi !"]]},
+{ar:"وادي رَم",fr:"Wadi Rum",intro:"Tu passes la nuit dans un camp bédouin à Wadi Rum. Le ciel est plein d'étoiles.",word:["الجَدي","le nom bédouin de l'étoile polaire"],fact:"Wadi Rum est classé au patrimoine mondial de l'UNESCO depuis 2011. Ses paysages rouges ont servi de décor à plusieurs films qui se passent… sur Mars.",L:[
+ ["npc","سالم","شوفي السَّما! زَمان، البَدو كانوا يِمْشوا بِاللّيل عَلى النُّجوم","Regarde le ciel ! Autrefois, les Bédouins marchaient la nuit en suivant les étoiles."],
+ ["me","كيف كانوا يِعْرِفوا الطَّريق؟","Comment ils trouvaient le chemin ?"],
+ ["npc","سالم","شايْفِة هَديك النِّجْمَة؟ اسِمْها الجَدي. دايْمًا بِتْكون بِالشَّمال","Tu vois cette étoile-là ? Elle s'appelle al-Jadi, l'étoile polaire. Elle est toujours au nord."],
+ ["me",[["يَعْني ما بْتِتْحَرَّك؟","Donc elle ne bouge pas ?"],["واو، ما كُنْت بَعْرِف!","Waouh, je ne savais pas !"]]],
+ ["npc","سالم","تَقْريبًا ما بْتِتْحَرَّك. كُلّ النُّجوم بِتْلِفّ حَوالَيْها","Elle ne bouge presque pas. Toutes les étoiles tournent autour d'elle."],
+ ["me","سُبْحان الله، الصَّحْرا كْتير حِلْوَة بِاللّيل","Gloire à Dieu, le désert est très beau la nuit."],
+ ["npc","سالم","تَعالي نِشْرَب شاي عَالنّار","Viens, on va boire un thé au coin du feu."]]},
+{ar:"ضانا",fr:"La réserve de Dana",intro:"Tu randonnes dans la réserve de Dana avec Rania, garde forestière.",word:["بِشْوَيْش","doucement, tout doucement"],fact:"Dana est la plus grande réserve naturelle de Jordanie. Elle borde la vallée du Rift, une des grandes routes de migration du monde : chaque année, des millions d'oiseaux y passent entre l'Europe et l'Afrique.",L:[
+ ["npc","رانيا","هاي أَكْبَر مَحْمِيَّة طَبيعِيَّة بِالأُرْدُن","C'est la plus grande réserve naturelle de Jordanie."],
+ ["me","شو في حَيَوانات هون؟","Il y a quels animaux ici ?"],
+ ["npc","رانيا","في الوَعِل النّوبي. شوفي، هْناك عَالصَّخِر!","Il y a l'ibex de Nubie. Regarde, là-bas sur le rocher !"],
+ ["me",[["ماشاءالله، قُرونُه طْوال!","Machallah, ses cornes sont longues !"],["مِش خايِف مِنّا؟","Il n'a pas peur de nous ?"]]],
+ ["npc","رانيا","هُوِّ مِتْعَوِّد عَالنّاس، بَسّ لازِم نِحْكي بِشْوَيْش","Il est habitué aux gens, mais il faut parler doucement."],
+ ["me","وِالطُّيور؟ بْشوف كْتير طُيور","Et les oiseaux ? J'en vois beaucoup."],
+ ["npc","رانيا","آه، الطُّيور بْتِمْرُق مِن هون كُلّ رَبيع وْخَريف","Oui, les oiseaux passent par ici chaque printemps et chaque automne."]]},
+{ar:"البَحْر المَيِّت",fr:"La mer Morte",intro:"Direction la mer Morte avec Oum Ahmad et ses enfants.",word:["بِيْطوف","il flotte"],fact:"Le bord de la mer Morte est le point le plus bas de la Terre hors de l'eau : environ 430 mètres sous le niveau de la mer. Son eau est près de dix fois plus salée que celle de l'océan.",L:[
+ ["npc","أم أحمد","نامي عَالمَيّ وْما تْخافي، ما رَح تِغْرَقي!","Allonge-toi sur l'eau et n'aie pas peur, tu ne vas pas couler !"],
+ ["me","لَيْش الواحَد بِيْطوف هون؟","Pourquoi on flotte ici ?"],
+ ["npc","أم أحمد","لِأَنّ المَيّ كْتير مالْحَة، أَمْلَح مِن البَحِر بْعَشِر مَرّات تَقْريبًا","Parce que l'eau est très salée, environ dix fois plus que la mer."],
+ ["me",[["يا الله! وْفي سَمَك؟","Oh là là ! Et il y a des poissons ?"],["عَشان هيك اسْمُه البَحْر المَيِّت!","C'est pour ça qu'on l'appelle la mer Morte !"]]],
+ ["npc","أم أحمد","ما فيه وَلا سَمَكَة. وْكَمان المَيّ عَم تِنْزَل كُلّ سَنِة مِتِر تَقْريبًا","Il n'y a pas un seul poisson. Et l'eau baisse d'environ un mètre chaque année."],
+ ["me","حَرام! لازِم نْحافِظ عَلَيْه","C'est triste ! Il faut le protéger."]]},
+{ar:"البَتْرا",fr:"Pétra",intro:"Tu entres dans Pétra par le Siq. Abu Khaled, ton chauffeur, est aussi guide !",word:["هَسّا","« maintenant », en jordanien"],fact:"Pétra était la capitale des Nabatéens. Grâce à leurs canaux et à leurs citernes, ils faisaient vivre une grande ville en plein désert. Elle est inscrite au patrimoine mondial de l'UNESCO depuis 1985.",L:[
+ ["npc","أبو خالد","شايْفِة هاي القَناة بِالصَّخِر؟ الأَنْباط حَفَروها مِن أَلْفين سَنِة","Tu vois ce canal dans la roche ? Les Nabatéens l'ont creusé il y a 2000 ans."],
+ ["me","شو كانَت فايْدِتْها؟","Il servait à quoi ?"],
+ ["npc","أبو خالد","كانَت تْجيب المَيّ لَلْمَدينَة، وْكانوا يْخَزْنوا مَيّ الشِّتا بْآبار","Il amenait l'eau à la ville, et ils gardaient l'eau de pluie dans des citernes."],
+ ["me",[["يَعْني كانوا أَذْكِيا كْتير!","Donc ils étaient très intelligents !"],["بِالصَّحْرا؟ ما بْصَدِّق!","Dans le désert ? Je n'y crois pas !"]]],
+ ["npc","أبو خالد","والله! وْهَسّا تَعالي، الخَزْنِة وَرا هالزّاوْيَة","Je te jure ! Et maintenant viens, le Trésor est juste derrière ce virage."],
+ ["me","يا الله، إِشي بِجَنِّن!","Mon Dieu, c'est incroyable !"]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?،,.!؛:«»"]/g," ").replace(/\s+/g," ").trim();
+const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+function grade(target,said){
+  const T=norm(target).split(" ").filter(Boolean),H=norm(said).split(" ").filter(Boolean),used=new Set();
+  const marks=T.map(t=>{let best=0,bi=-1;H.forEach((h,k)=>{if(used.has(k))return;const s=sim(t,h);if(s>best){best=s;bi=k}});if(best>=.5)used.add(bi);return best>=.75?"g":best>=.5?"a":"r"});
+  const score=Math.round(marks.reduce((t,m)=>t+(m==="g"?1:m==="a"?.5:0),0)/marks.length*100);
+  return {marks,score};
+}
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+let S={ep:0,step:0,pick:{},pts:0,best:{},done:{},days:[]};
+try{const v=JSON.parse(localStorage.getItem("mission-amman")||"null");if(v&&v.best)S=Object.assign(S,v)}catch(e){}
+const hot=window.claude?.hot?.data;if(hot&&hot.best)S=Object.assign(S,hot);
+const save=()=>{try{localStorage.setItem("mission-amman",JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+let cur={said:"",res:null,tries:0};
+
+function streak(){const set=new Set(S.days);let n=0,d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function hud(){$("pts").textContent=S.pts+(S.pts>1?" points":" point");const s=streak();$("streak").textContent="Série : "+s+(s>1?" jours":" jour")}
+const unlocked=k=>k===0||S.done[k-1]!=null;
+function stops(){
+  $("stops").innerHTML=E.map((e,k)=>{const st=S.done[k];return `<button class="stop ${k===S.ep?"on":""} ${st!=null?"done":""}" data-k="${k}" ${unlocked(k)?"":"disabled"}><span class="n">${st!=null?"✓":k+1}</span><span><span class="ar">${e.ar}</span> <span class="small">${e.fr}</span>${st!=null?` <span class="stars">${"★".repeat(st)}${"☆".repeat(3-st)}</span>`:""}</span></button>`}).join("");
+}
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg>';
+const lineText=(L,k)=>Array.isArray(L[1])?L[1][S.pick[S.ep+"-"+k]??0]:[L[1],L[2]];
+function bubble(L,k){
+  if(L[0]==="npc")return `<div class="b npc" data-k="${k}"><div class="who">${L[1]}</div><p class="say" lang="ar">${L[2]}</p><p class="fr">${L[3]}</p><div class="tools"><button class="ic" data-say="${k}" hidden>${spk}</button><button class="ic" data-fr="${k}">Traduction</button></div></div>`;
+  const [ar,fr]=lineText(L,k);
+  return `<div class="b me" data-k="${k}"><div class="who">Toi</div><p class="say" lang="ar">${ar}</p><p class="fr">${fr}</p><div class="tools" style="justify-content:end"><button class="ic" data-fr="${k}">Traduction</button></div></div>`;
+}
+function render(){
+  const e=E[S.ep],L=e.L;
+  $("intro").textContent=e.intro;
+  $("thread").innerHTML=L.slice(0,Math.min(S.step+1,L.length)).filter((l,k)=>!(k===S.step&&l[0]==="me")).map((l,k)=>bubble(l,k)).join("");
+  if(canSpeak())document.querySelectorAll("[data-say]").forEach(b=>b.hidden=false);
+  const A=$("action");
+  if(S.step>=L.length){
+    const st=S.done[S.ep]??0,nx=S.ep+1<E.length;
+    A.innerHTML=`<div class="win"><b class="big">Mission accomplie !</b><span class="stars" style="font-size:26px">${"★".repeat(st)}${"☆".repeat(3-st)}</span><span>Le mot à retenir</span><span class="wd" lang="ar">${e.word[0]}</span><span class="hint">${e.word[1]}</span>${e.fact?`<span style="margin-top:10px;font-weight:700">Le savais-tu ?</span><span class="hint">${e.fact}</span>`:""}<div class="row" style="margin-top:8px"><button class="btn" id="replay">Rejouer</button>${nx?`<button class="btn go" id="nextep">Épisode suivant</button>`:""}</div></div>`;
+    return;
+  }
+  const l=L[S.step];
+  if(l[0]==="npc"){A.innerHTML=`<div class="row next"><button class="btn go" id="adv">Suivant</button></div>`;return}
+  const key=S.ep+"-"+S.step;
+  if(Array.isArray(l[1])&&S.pick[key]==null){
+    A.innerHTML=`<div class="card"><h2>À toi ! Choisis ta réponse</h2><div class="choices">${l[1].map((c,i)=>`<button class="choice" data-pick="${i}" lang="ar">${c[0]}<small>${c[1]}</small></button>`).join("")}</div></div>`;return;
+  }
+  const [ar,fr]=lineText(l,S.step),r=cur.res;
+  A.innerHTML=`<div class="card"><h2>À toi ! Dis cette phrase</h2>
+  <p class="target" lang="ar">${ar}</p>
+  <div class="row" style="justify-content:center"><button class="ic" id="hear" ${canSpeak()?"":"hidden"}>${spk} Écouter</button><button class="ic" id="tfr">Traduction</button></div>
+  <p class="hint" id="trad" hidden>${fr}</p>
+  <textarea id="said" dir="rtl" lang="ar" placeholder="اضغطي على الميكروفون…">${esc(cur.said)}</textarea>
+  <p class="hint" id="hint">Appuie sur « Parler » et dis la phrase en arabe. La première fois, Chrome te demande d'autoriser le micro.</p>
+  ${r?`<p class="verdict" style="color:var(--${r.score>=80?"ok":r.score>=50?"mid":"red"})">${r.score>=80?"Parfait ! +10":r.score>=50?"Presque ! +5":"Pas encore… réessaie"}</p><div class="words">${ar.replace(/[؟،!.]/g,"").split(/\s+/).filter(Boolean).map((w,k)=>`<span class="w ${r.marks[k]||"r"}">${w}</span>`).join("")}</div>`:""}
+  <div class="row">${D?`<button class="btn" id="mic">Parler</button>`:""}
+  ${r&&(r.score>=50||cur.tries>=2)?`<button class="btn" id="check">Réessayer</button><button class="btn go" id="cont">Continuer</button>`:`<button class="btn go" id="check">Vérifier</button>`}</div></div>`;
+}
+function scroll(){requestAnimationFrame(()=>{const a=$("action");a.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"end"})})}
+function full(){hud();stops();render()}
+function advance(){S.step++;cur={said:"",res:null,tries:0};if(S.step>=E[S.ep].L.length)finish();save();full();scroll()}
+function finish(){
+  const L=E[S.ep].L;let n=0;L.forEach((l,k)=>{if(l[0]==="me"&&(S.best[S.ep+"-"+k]??0)>=80)n++});
+  S.done[S.ep]=Math.max(S.done[S.ep]??0,Math.min(3,n));
+}
+function check(){
+  const t=$("said").value.trim();cur.said=t;
+  if(!t){$("hint").textContent="Dis d'abord la phrase avec le micro du clavier.";return}
+  if(!/[\u0600-\u06FF]/.test(t)){$("hint").textContent="Le micro t'a écoutée en français ! Essaie plutôt le micro de ton clavier, réglé en arabe.";$("hint").style.color="var(--red)";return}
+  const [ar]=lineText(E[S.ep].L[S.step],S.step),r=grade(ar,t),key=S.ep+"-"+S.step,prev=S.best[key]??0;
+  cur.res=r;cur.tries++;
+  const gain=(r.score>=80?10:r.score>=50?5:0)-(prev>=80?10:prev>=50?5:0);
+  if(gain>0)S.pts+=gain;
+  S.best[key]=Math.max(prev,r.score);
+  if(r.score>=50&&!S.days.includes(today()))S.days.push(today());
+  save();hud();render();scroll();
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.k!=null&&b.classList.contains("stop")){S.ep=+b.dataset.k;S.step=S.done[S.ep]!=null?E[S.ep].L.length:0;cur={said:"",res:null,tries:0};save();full();return}
+  if(b.dataset.fr!=null){b.closest(".b").classList.toggle("show");return}
+  if(b.dataset.say!=null){speak(E[S.ep].L[+b.dataset.say][2]);return}
+  if(b.dataset.pick!=null){S.pick[S.ep+"-"+S.step]=+b.dataset.pick;save();render();return}
+  switch(b.id){
+    case"adv":advance();break;
+    case"cont":advance();break;
+    case"check":check();break;
+    case"tfr":$("trad").hidden=!$("trad").hidden;break;
+    case"hear":speak(lineText(E[S.ep].L[S.step],S.step)[0]);break;
+    case"replay":S.step=0;cur={said:"",res:null,tries:0};save();full();break;
+    case"nextep":S.ep++;S.step=0;cur={said:"",res:null,tries:0};save();full();window.scrollTo(0,0);break;
+    case"mic":mic(b);break;
+  }
+});
+document.addEventListener("input",ev=>{if(ev.target.id==="said")cur.said=ev.target.value});
+
+/* Voix (sans musique) et dictée, si l'appli les propose */
+let T=null,D=null;
+const canSpeak=()=>!!T||"speechSynthesis" in window;
+function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,6000)}
+function local(t){
+  if(!("speechSynthesis" in window)){toast("Ce téléphone ne peut pas lire la voix ici. Ouvre le lien du jeu dans Chrome.");return}
+  const vs=speechSynthesis.getVoices().filter(x=>/^ar/i.test(x.lang));
+  const u=new SpeechSynthesisUtterance(t);
+  if(vs.length){u.voice=vs.find(x=>/JO|LB|SY|PS/i.test(x.lang))||vs[0];u.lang=u.voice.lang}else u.lang="ar-JO";
+  u.rate=.85;
+  let started=false;u.onstart=()=>{started=true};
+  u.onerror=()=>toast("Pas de voix arabe sur ce téléphone : Paramètres → Synthèse vocale Google → installe l'arabe.");
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+  setTimeout(()=>{if(!started&&!speechSynthesis.speaking)toast("Je n'arrive pas à lancer la voix. Vérifie que le téléphone n'est pas en silencieux, ou ouvre le jeu dans Chrome.")},2500);
+}
+function speak(t){if(T){T.speak(t,{language:"ar",rate:.85}).catch(e=>{if(e&&(e.code==="busy"||e.code==="rate_limited"))return;local(t)})}else local(t)}
+(async()=>{T=await window.claude?.use?.("tts");if(T)render()})();
+function makeSR(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+  const cb={};let rec=null;
+  return {onPartial:f=>cb.p=f,onFinal:f=>cb.f=f,onState:f=>cb.s=f,
+    start(){rec=new SR();rec.lang="ar-JO";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+      rec.onstart=()=>cb.s&&cb.s({state:"listening"});
+      rec.onresult=e=>{for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal){cb.f&&cb.f({text:t})}else{cb.p&&cb.p({text:t})}}};
+      rec.onerror=e=>{const h=$("hint");if(h)h.textContent=({"not-allowed":"Autorise le micro : touche l'icône à gauche de l'adresse, puis Autorisations → Micro.","no-speech":"Je n'ai rien entendu, réessaie en parlant plus près du téléphone.","network":"Il faut Internet pour que le micro marche."})[e.error]||"Le micro a eu un souci, réessaie."};
+      rec.onend=()=>cb.s&&cb.s({state:"idle"});
+      return new Promise((res,rej)=>{try{rec.start();res()}catch(err){rej(err)}})},
+    stop(){if(rec)rec.stop();return Promise.resolve()}};
+}
+(async()=>{D=makeSR();if(!D)return;
+  D.onPartial(({text})=>{const s=$("said");if(s)s.value=(cur.said+" "+text).trim()});
+  D.onFinal(({text})=>{cur.said=(cur.said+" "+text).trim();const s=$("said");if(s)s.value=cur.said});
+  D.onState(({state})=>{const m=$("mic");if(!m)return;const on=state==="listening";if(!on)document.documentElement.lang="fr";m.classList.toggle("live",on);m.textContent=on?"J'ai fini":"Parler";if(!on&&cur.said)check()});
+  render()})();
+function mic(b){
+  if(!D)return;
+  if(b.classList.contains("live")){D.stop().catch(()=>{});return}
+  cur.said="";const s=$("said");if(s)s.value="";
+  document.documentElement.lang="ar-JO";
+  D.start().catch(e=>{const h=$("hint");if(h)h.textContent=e&&e.code==="not_granted"?"Le micro est refusé pour ce jeu : utilise le micro de ton clavier.":"Le micro n'a pas démarré, réessaie ou utilise celui de ton clavier."});
+}
+/* Le décor : Amman au coucher du soleil */
+function sky(){
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let h="";
+  const hill=(y,amp,col,off)=>{let d=`M0 250 L0 ${y}`;for(let x=0;x<=1200;x+=60)d+=` Q${x+30} ${y-amp*Math.sin((x+off)/170)-amp} ${x+60} ${y-amp*Math.sin((x+60+off)/170)}`;return `<path d="${d} L1200 250Z" fill="${col}"/>`};
+  const houses=(y0,amp,off,c1,c2,sz)=>{let s="";for(let x=0;x<1200;x+=sz*1.15){const y=y0-amp*Math.sin((x+off)/170)-rnd()*sz*.6;const w=sz*(.8+rnd()*.5),hh=sz*(.6+rnd()*.7);s+=`<rect x="${x}" y="${y-hh}" width="${w}" height="${hh+40}" fill="${c1}"/><rect x="${x+w*.62}" y="${y-hh}" width="${w*.38}" height="${hh+40}" fill="${c2}"/>`;if(rnd()>.6)s+=`<rect x="${x+w*.2}" y="${y-hh+hh*.3}" width="${w*.18}" height="${hh*.22}" fill="#ffd27a" opacity=".9"/>`}return s};
+  h+=`<circle cx="930" cy="120" r="46" fill="#ffe3a3" opacity=".85"/>`;
+  h+=hill(170,14,"#d99a7a",0)+houses(168,14,0,"#e9c9b0","#d4a98d",26);
+  h+=`<g transform="translate(250 92)"><rect x="-6" y="36" width="96" height="10" fill="#f4e7d4"/>${[0,22,44,66].map(x=>`<rect x="${x}" y="0" width="12" height="38" fill="#f6ecdd"/><rect x="${x+8}" y="0" width="4" height="38" fill="#d9c3a5"/><rect x="${x-2}" y="-5" width="16" height="6" fill="#f6ecdd"/>`).join("")}</g>`;
+  h+=hill(205,18,"#c98a6a",90)+houses(204,18,90,"#f3e6d6","#dcc4a8",34);
+  h+=hill(240,10,"#b57458",200)+houses(244,10,200,"#faf3ea","#e2cdb3",44);
+  $("sky").innerHTML=h;
+}
+sky();full();
+}
+</script>
+</body>
+</html>
