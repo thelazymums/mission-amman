@@ -65,6 +65,11 @@ main{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 48px}
 .ans{border-top:2px dashed var(--line);padding-top:12px;display:grid;gap:8px}
 .heard{font-size:15px;color:var(--soft);margin:0}
 .words{display:flex;flex-wrap:wrap;gap:6px}
+.gloss{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;margin:0;padding:10px;border-radius:14px;background:var(--panel)}
+.gloss span{display:grid;text-align:center;padding:4px 10px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line)}
+.gloss b{font-size:20px;line-height:1.4}
+.gloss i{font-style:normal;font-size:13px;color:var(--soft);direction:ltr;line-height:1.3}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .words[dir=rtl]{justify-content:flex-start}
 .w{font-weight:700;font-size:20px;padding:0 10px;border-radius:8px;border:2px solid}
 .w.g{color:var(--ok);border-color:var(--ok)}.w.a{color:var(--mid);border-color:var(--mid)}.w.r{color:var(--bad);border-color:var(--bad)}
@@ -127,7 +132,7 @@ const LET=[
 LET.forEach(([w,l,name,fr,words])=>{
   add(w,"ar",{t:"big",x:l},"مَا هٰذَا الحَرْفُ؟","C'est quelle lettre ?","حَرْفُ "+name,"La lettre "+fr);
   const sy=l==="أ"?["أَ","إِ","أُ"]:[l+"َ",l+"ِ",l+"ُ"];
-  add(w,"ar",{t:"big",x:l},"مَا أَصْوَاتُ هٰذَا الحَرْفِ؟","Quels sont ses sons ?",sy.join("، "),"Avec fatha, kasra, damma");
+  add(w,"ar",{t:"big",x:l},"مَا أَصْوَاتُ هٰذَا الحَرْفِ؟","Quels sons fait cette lettre ? Il la dit avec les 3 voyelles courtes (fatha, kasra, damma)",sy.join("، "),"La lettre avec fatha, kasra, damma");
   [["الفَتْحَةِ","fatha"],["الكَسْرَةِ","kasra"],["الضَّمَّةِ","damma"]].forEach(([h,hf],k)=>add(w,"ar",{t:"big",x:sy[k]},"كَيْفَ نَقْرَأُ هٰذَا؟","Comment on lit ça ?",sy[k]+" (بِ"+h+")","« "+fr+" » avec la "+hf));
   add(w,"ar",{t:"big",x:l},"اُذْكُرْ كَلِمَةً تَبْدَأُ بِحَرْفِ "+name,"Dis un mot qui commence par cette lettre",words.slice(0,3).map(x=>x[0]).join("، "),"Par exemple : "+words.slice(0,3).map(x=>x[2]).join(", "));
   words.forEach(([ar,e,f])=>{
@@ -316,6 +321,41 @@ emo(10,"fe",[["🇦🇪","مَاذَا نَحْتَفِلُ فِي ٢ دِيسَ
 C.forEach(c=>c.id=c.w+"|"+c.s+"|"+c.q+"|"+c.a+"|"+c.v.x);
 const SIGHT_AR=SIGHT.map(s=>s[1]),SIGHT_EN=["I","see","a","an","can","like"];
 
+/* ---------- Traduction mot à mot des questions (pour maman) ---------- */
+const GL={
+"مَا":"quoi / quel","هٰذَا":"ce, ceci (m.)","هٰذِهِ":"cette, ceci (f.)","الخَطُّ":"la ligne","الحَرْفُ":"la lettre","الحَرْفِ":"la lettre","حَرْفُ":"la lettre","بِحَرْفِ":"par la lettre",
+"أَصْوَاتُ":"les sons de","كَيْفَ":"comment","نَقْرَأُ":"on lit","اُذْكُرْ":"cite, dis","اُذْكُرِ":"cite, dis","كَلِمَةً":"un mot","تَبْدَأُ":"qui commence","البَاءِ":"ba (ب)","الأَلِفِ":"alif (أ)",
+"المِيمِ":"mim (م)","الدَّالِ":"dal (د)","السِّينِ":"sin (س)","اللَّامِ":"lam (ل)","النُّونِ":"noun (ن)","الفَاءِ":"fa (ف)","اِقْرَأْ":"lis","اِقْرَأِ":"lis","الكَلِمَةَ":"le mot","الكَلِمَةِ":"le mot",
+"أَيْنَ":"où","فِي":"dans","الجُمْلَةَ":"la phrase","الشَّكْلُ":"la forme","كَمْ":"combien","قَلَمًا":"de crayons","عَدَدُهَا":"leur nombre","الرَّقْمُ":"le chiffre","عُدَّ":"compte",
+"مِنْ":"de","مِنَ":"de","مِن":"de","وَاحِدٍ":"un","إِلَى":"jusqu'à","عَشَرَةٍ":"dix","الأَكْثَرُ":"le plus","الأَقَلُّ":"le moins","مَاذَا":"quoi, qu'est-ce que","نَغْسِلُ":"on lave",
+"بِالمَاءِ":"avec l'eau","وَالصَّابُونِ":"et le savon","هَيَّا":"allez !","نَكُونُ":"soyons","نَظِيفِينَ":"propres","نَفْعَلُ":"on fait","نُنَظِّفُ":"on nettoie","أَسْنَانَنَا":"nos dents",
+"بِالأَظَافِرِ":"avec les ongles","الطَّوِيلَةِ":"longs","تَكُونُ":"est / sont","يَكُونُ":"est","مَلَابِسُنَا":"nos vêtements","غُرْفَتُكَ":"ta chambre","نَرْمِي":"on jette","النُّفَايَاتِ":"les déchets",
+"تَرْتِيبُ":"ranger","الغُرْفَةِ":"la chambre","نَظَافَةُ":"la propreté de","الجِسْمِ":"le corps","أَمْ":"ou","المَكَانِ":"le lieu","الشُّعُورُ":"l'émotion","تَشْعُرُ":"tu te sens","اليَوْمَ":"aujourd'hui",
+"رَأْسُكَ":"ta tête","أَنْفُكَ":"ton nez","اسْمُ":"le nom de","اسْمَ":"le nom de","الحَاسَّةِ":"le sens","حَاسَّةً":"de sens","حَاسَّةٍ":"sens","عِنْدَنَا":"avons-nous","بِمَاذَا":"avec quoi",
+"تَرَى":"tu vois","تَسْمَعُ":"tu entends","تَشُمُّ":"tu sens (odeur)","تَتَذَوَّقُ":"tu goûtes","تَلْمِسُ":"tu touches","بِأَيِّ":"avec quel","نَشُمُّ":"on sent","الوَرْدَةَ":"la rose","الوَرْدَةُ":"la fleur",
+"نَعْرِفُ":"on connaît","طَعْمَ":"le goût de","اللَّيْمُونِ":"le citron","هَلِ":"est-ce que","هَلْ":"est-ce que","القِطَّةُ":"le chat","كَائِنٌ":"un être","حَيٌّ":"vivant","الحَجَرُ":"le caillou",
+"الشَّجَرَةُ":"l'arbre","اللُّعْبَةُ":"le jouet","العُصْفُورُ":"l'oiseau","السَّيَّارَةُ":"la voiture","الكُرَةُ":"le ballon","يَحْتَاجُ":"a besoin","الكَائِنُ":"l'être","الحَيُّ":"vivant",
+"لِمَاذَا":"pourquoi","نَحْتَاجُ":"on a besoin","المَاءَ":"l'eau","الهَوَاءَ":"l'air","الغِذَاءَ":"la nourriture","بَيْتًا":"une maison","الشَّمْسَ":"le soleil","طَبِيعِيٌّ":"naturel","مُصَنَّعٌ":"fabriqué",
+"ضَوْءٌ":"lumière","صَوْتٌ":"son","الَّذِي":"ce qui","يُعْطِينَا":"nous donne","الضَّوْءَ":"la lumière","نَرَى":"on voit","السَّمَاءِ":"le ciel","بَعْدَ":"après","المَطَرِ":"la pluie","الآنَ":"maintenant",
+"اسْمُكَ":"ton nom","مَنْ":"qui","عَائِلَتِكَ":"ta famille","أَلْوَانُ":"les couleurs de","عَلَمِ":"le drapeau de","الإِمَارَاتِ":"les Émirats","رَئِيسُ":"le président de","رَئِيسِ":"le président de",
+"الدَّوْلَةِ":"l'État","شِعَارُ":"l'emblème de","مُؤَسِّسُ":"le fondateur de","مُؤَسِّسِ":"le fondateur de","العُمْلَةُ":"la monnaie","الوَطَنِيَّةُ":"nationale","كَامِلًا":"en entier","رُمُوزَ":"les symboles de",
+"عَدَدُ":"le nombre de","عَاصِمَةُ":"la capitale de","السَّبْعَ":"les sept","أَيِّ":"quel","إِمَارَةٍ":"émirat","بُرْجُ":"la tour","خَلِيفَةَ":"Khalifa","الإِمَارَةِ":"l'émirat","مَتَى":"quand",
+"يَوْمُ":"le jour de","العَلَمِ":"le drapeau","الشَّهِيدِ":"le martyr","عِيدُ":"la fête de","الاتِّحَادِ":"l'Union","كَانَ":"étaient (avant)","النَّاسُ":"les gens","يَسْكُنُونَ":"habitaient",
+"المَاضِي":"le passé","عَلَى":"sur","يُسَافِرُونَ":"voyageaient","الخَيْمَةُ":"la tente","الحَاضِرِ":"le présent","الأَبْرَاجُ":"les tours","الزُّجَاجِيَّةُ":"en verre","أَطْوَلِ":"la plus haute","بُرْجٍ":"tour",
+"خَلَقَكَ":"t'a créé","خَلَقَ":"a créé","الحَيَوَانَاتِ":"les animaux","أَنْتَ":"toi, tu es","وَلَدٌ":"un garçon","بِنْتٌ":"une fille","اللهُ":"Allah","اللهَ":"Allah","اللهِ":"Allah","خَلَقَنَا":"nous a créés",
+"ذَكَرًا":"mâle (garçon)","وَ":"et","سُورَةَ":"la sourate","الإِخْلَاصِ":"Al-Ikhlas","الفَاتِحَةِ":"Al-Fatiha","أَكْمِلْ":"complète","نَقُولُ":"on dit","قَبْلَ":"avant","الأَكْلِ":"manger",
+"نِعْمَةً":"un bienfait","نِعَمِ":"les bienfaits de","نِعْمَةٌ":"un bienfait","نَشْكُرُ":"on remercie","نُحَافِظُ":"on prend soin","أَجْسَامِنَا":"nos corps","صَفُّنَا":"notre classe","وَبَيْتُنَا":"et notre maison",
+"نَبِيُّنَا":"notre Prophète","وَالِدُ":"le père de","النَّبِيِّ":"le Prophète","ﷺ":"paix et bénédictions sur lui","أُمُّ":"la mère de","جَدُّ":"le grand-père de","عَمُّ":"l'oncle de","زَوْجَةُ":"l'épouse de",
+"صِفَاتُ":"les qualités de","الأَمْنُ":"la sécurité","تُحِبُّ":"tu aimes","وَطَنَكَ":"ton pays","الحَدِيثَ":"le hadith","لَا":"ne… pas","يُؤْمِنُ":"est croyant","أَحَدُكُمْ":"l'un de vous","حَتَّى":"jusqu'à ce que",
+"قَالَ":"a dit","اللَّوْنُ":"la couleur","لَوْنُ":"la couleur de","الفَرَاوْلَةِ":"la fraise","المَوْزِ":"la banane","البَحْرِ":"la mer","الجَزَرُ":"la carotte","غِذَاءٌ":"un aliment","صِحِّيٌّ":"sain",
+"الحَلْوَى":"les bonbons","التُّفَّاحُ":"la pomme","صَنَعْنَا":"avons-nous fabriqué","الأَشْيَاءِ":"les objets","القَدِيمَةِ":"anciens","نَحْتَفِلُ":"fête-t-on","٢":"2","دِيسَمْبِر":"décembre",
+/* versets (mots des sourates) */
+"قُلْ":"dis","هُوَ":"Lui","اللَّهُ":"Allah","أَحَدٌ":"Unique","الصَّمَدُ":"le Seul à être imploré","لَمْ":"n'a pas","يَلِدْ":"engendré","وَلَمْ":"et n'a pas","يُولَدْ":"été engendré",
+"الْحَمْدُ":"la louange","لِلَّهِ":"à Allah","رَبِّ":"Seigneur de","الْعَالَمِينَ":"l'univers","الرَّحْمَٰنِ":"le Tout Miséricordieux","الرَّحِيمِ":"le Très Miséricordieux","مَالِكِ":"Maître de",
+"يَوْمِ":"le Jour de","الدِّينِ":"la Rétribution","إِيَّاكَ":"c'est Toi","نَعْبُدُ":"nous adorons","وَإِيَّاكَ":"et c'est Toi","نَسْتَعِينُ":"nous implorons l'aide","اهْدِنَا":"guide-nous","الصِّرَاطَ":"le chemin",
+"الْمُسْتَقِيمَ":"droit","النَّاسِ":"des hommes","أَعُوذُ":"je cherche refuge","بِرَبِّ":"auprès du Seigneur","مَلِكِ":"le Roi de","إِلَٰهِ":"le Dieu de","شَرِّ":"le mal de","الْوَسْوَاسِ":"le mauvais conseiller",
+"الْخَنَّاسِ":"furtif","يُوَسْوِسُ":"souffle le mal","صُدُورِ":"les poitrines de"
+};
 /* ---------- État ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -379,7 +419,8 @@ function cardView(){
       <p class="q" lang="${c.lang}" dir="${c.lang==="ar"?"rtl":"ltr"}">${esc(c.q)}</p>
       <p class="fr">${esc(c.qf)}</p>
       ${c.n?`<p class="note" style="margin:0">${esc(c.n)}</p>`:""}
-      <div class="row"><button class="btn" id="hearQ">${spk} Écouter</button>${D?`<button class="btn" id="mic">🎤 Je la dis</button>`:""}</div>
+      <div class="row"><button class="btn" id="hearQ">${spk} Écouter</button>${D?`<button class="btn" id="mic">🎤 Je la dis</button>`:""}${c.lang==="ar"?`<button class="btn ${S.tr?"on":""}" id="tr" aria-pressed="${!!S.tr}">🇫🇷 Traduction</button>`:""}</div>
+      ${S.tr&&c.lang==="ar"?`<p class="gloss">${c.q.replace(/[؟?،,.!:…]/g," ").split(/\s+/).filter(Boolean).map(w=>`<span><b>${esc(w)}</b><i>${esc(GL[w]||"")}</i></span>`).join("")}</p>`:""}
       ${cur&&cur.said?`<p class="heard">Entendu : <span dir="auto">${esc(cur.said)}</span></p>`:""}
       ${r?`<p class="verdict" style="color:var(--${r.score>=80?"ok":r.score>=50?"mid":"bad"})">${r.score>=80?"Parfait, tu peux la poser ! +10":r.score>=50?"Presque ! +5. Réécoute les mots en couleur.":"Réécoute la question et réessaie."}</p><div class="words" dir="${c.lang==="ar"?"rtl":"ltr"}">${c.q.replace(/[؟?،,.!:…]/g,"").split(/\s+/).filter(Boolean).map((w,k)=>`<span class="w ${r.marks[k]||"r"}">${esc(w)}</span>`).join("")}</div>`:""}
       ${!D?`<p class="note">Pour que le micro vérifie ta prononciation, ouvre cette page dans Chrome.</p>`:""}
@@ -422,6 +463,7 @@ document.addEventListener("click",ev=>{
   if(b.dataset.chrono){if(tick){clearInterval(tick);tick=null}chronoView(b.dataset.chrono);return}
   const c=deck[pos];
   switch(b.id){
+    case"tr":S.tr=!S.tr;save();cardView();break;
     case"hearQ":speak(c.q,c.lang);break;
     case"hearA":speak(c.a,c.lang);break;
     case"show":cur=Object.assign(cur||{},{open:true});cardView();break;
