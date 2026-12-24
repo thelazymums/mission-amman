@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission KG1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for a mum and her kindergartener: cheerful, clear, one card at a time
+   IDEA a kindergarten flashcard: big picture for the child on top, the mum's side underneath
+   PICTURE the flashcard itself (letter, picture, number, shape), large, framed in the subject's colour
+   COLOUR sunflower yellow band, white ground, one bright colour per school subject
+   TYPE Baloo Bhaijaan 2 for Arabic, French and English alike
+   LAYOUT yellow band with title and scores, tabs, then the card; same order on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141416);--ink:light-dark(#1d1b20,#f4f0ea);--soft:light-dark(#6d6872,#aaa4ae);--line:light-dark(#ece6dc,#34333a);--sun:#ffc93c;--panel:light-dark(#fbf7ef,#1f1e23);--ok:light-dark(#12855a,#3fd28f);--mid:light-dark(#b86e06,#f2ae4b);--bad:light-dark(#d62839,#ff6b78);--c:#d62839}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sun);color:#2a2000;padding:16px max(4vw,14px) 14px}
+.top{max-width:720px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.05;font-weight:800}
+.sub{margin:2px 0 0;font-size:15px}
+.scores{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;white-space:nowrap;color:#2a2000}
+.tabs{max-width:720px;margin:14px auto 0;display:flex;gap:6px;overflow-x:auto}
+.tab{flex:none;min-height:44px;padding:6px 16px;border-radius:999px;border:0;background:#ffffff80;color:#2a2000;font:700 16px "Baloo Bhaijaan 2",sans-serif;cursor:pointer}
+.tab.on{background:#2a2000;color:var(--sun)}
+main{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 48px}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chip{flex:none;min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Baloo Bhaijaan 2",sans-serif;cursor:pointer}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+.card{border:3px solid var(--c);border-radius:26px;overflow:hidden;background:var(--bg)}
+.tag{display:flex;justify-content:space-between;gap:8px;padding:8px 16px;background:var(--c);color:#fff;font-weight:700;font-size:15px}
+.vis{min-height:200px;display:grid;place-items:center;padding:18px;background:color-mix(in srgb,var(--c) 8%,var(--bg))}
+.big{font-size:clamp(90px,26vw,150px);line-height:1.1;font-weight:800;color:var(--c)}
+.emo{font-size:clamp(90px,24vw,140px);line-height:1.1}
+.wordv{font-size:clamp(54px,14vw,84px);font-weight:800;line-height:1.3;color:var(--c)}
+.group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;font-size:clamp(36px,9vw,52px);max-width:340px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.two .group{border:2px dashed var(--line);border-radius:18px;padding:10px;min-height:120px;align-content:center}
+.vis svg{width:170px;height:150px}
+.side{padding:16px;display:grid;gap:10px}
+.lbl{font-size:14px;font-weight:700;color:var(--soft);margin:0}
+.q{font-size:clamp(26px,6.5vw,34px);font-weight:700;line-height:1.5;margin:0}
+.q[lang=ar]{direction:rtl;text-align:right}
+.fr{font-size:15px;color:var(--soft);margin:-6px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{flex:1 1 auto;min-height:48px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Baloo Bhaijaan 2",sans-serif;cursor:pointer}
+.btn.go{background:var(--c);border-color:var(--c);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{background:var(--mid);border-color:var(--mid);color:#fff}
+.btn.live{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.ans{border-top:2px dashed var(--line);padding-top:12px;display:grid;gap:8px}
+.heard{font-size:15px;color:var(--soft);margin:0}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words[dir=rtl]{justify-content:flex-start}
+.w{font-weight:700;font-size:20px;padding:0 10px;border-radius:8px;border:2px solid}
+.w.g{color:var(--ok);border-color:var(--ok)}.w.a{color:var(--mid);border-color:var(--mid)}.w.r{color:var(--bad);border-color:var(--bad)}
+.verdict{font-weight:700;margin:0}
+.end{text-align:center;padding:26px 16px;border-radius:26px;background:var(--panel);display:grid;gap:10px}
+.end b{font-size:34px;line-height:1.1}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px;text-align:start}
+.list li{background:var(--bg);border-radius:12px;padding:8px 12px}
+.list .ar{direction:rtl;display:block;text-align:right;font-weight:700}
+.sight{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:20px;border:3px solid var(--c);border-radius:26px}
+.sight span{font-size:clamp(34px,9vw,48px);font-weight:800;padding:2px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.timer{font-size:64px;font-weight:800;text-align:center;line-height:1;margin:16px 0 8px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line)}
+td.n{text-align:end;white-space:nowrap;font-weight:700}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(92vw,460px);margin:0;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-size:15px;z-index:5}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Mission KG1</h1><p class="sub">Les leçons de l'école, semaines 2 à 10</p></div>
+    <div class="scores"><span class="pill" id="momPts">Maman : 0</span><span class="pill" id="kidPts">Fiston : 0 ★</span></div>
+  </div>
+  <nav class="tabs" aria-label="Modes">
+    <button class="tab on" data-mode="day">Révision du jour</button>
+    <button class="tab" data-mode="week">Par semaine</button>
+    <button class="tab" data-mode="chrono">Lecture chrono</button>
+  </nav>
+</header>
+<main id="main"></main>
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script>
+{
+/* ---------- Le programme, tiré des plans de la semaine ---------- */
+const SUB={ar:["Arabe","#d62839"],ma:["Maths","#1f6fd1"],sc:["Sciences","#12855a"],em:["Émirats","#3d3d3d"],re:["Religion","#0f8b8d"],en:["Anglais","#e07a00"]};
+const C=[];
+const add=(w,s,v,q,qf,a,af,lang)=>C.push({w,s,v,q,qf,a,af,lang:lang||"ar"});
+const NUMW=["","وَاحِد","اِثْنَان","ثَلَاثَة","أَرْبَعَة","خَمْسَة","سِتَّة","سَبْعَة","ثَمَانِيَة","تِسْعَة","عَشَرَة"];
+const NUMF=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"];
+const FEM=new Set(["بِنْت","أُذُن"]);
+const LET=[
+ [3,"ب","البَاءِ","ba",[["بِنْت","👧","une fille"],["بَطَّة","🦆","un canard"],["بَقَرَة","🐄","une vache"],["بُرْتُقَالَة","🍊","une orange"],["بَيْضَة","🥚","un œuf"],["بِطِّيخ","🍉","une pastèque"],["بُرْج","🏙️","une tour"]]],
+ [4,"أ","الأَلِفِ","alif",[["أَرْنَب","🐇","un lapin"],["أَسَد","🦁","un lion"],["أُخْطُبُوط","🐙","une pieuvre"],["أَنَانَاس","🍍","un ananas"],["أَبُو ظَبْي","","Abou Dhabi"],["أُذُن","👂","une oreille"]]],
+ [5,"م","المِيمِ","mim",[["مِبْخَرَة","","un encensoir"],["مِرَشّ","","un aspersoir à eau de rose"],["مِفْتَاح","🔑","une clé"],["مِرْوَحَة","","un ventilateur"],["مَطْبَخ","🍳","une cuisine"],["مُهَرِّج","🤡","un clown"]]],
+ [6,"د","الدَّالِ","dal",[["دَلَّة","☕","une dallah (cafetière)"],["دِرْهَم","🪙","un dirham"],["دَرَّاجَة","🚲","un vélo"],["دِيك","🐓","un coq"],["دَجَاجَة","🐔","une poule"],["دُبّ","🐻","un ours"],["دُودَة","🪱","un ver"]]],
+ [7,"س","السِّينِ","sin",[["سَيَّارَة","🚗","une voiture"],["سَمَكَة","🐟","un poisson"],["سَاعَة","⌚","une montre"],["سُلَحْفَاة","🐢","une tortue"],["سَلَّة","🧺","un panier"],["سَجَّادَة","","un tapis"],["سَعَف","🌴","des palmes"]]],
+ [8,"ل","اللَّامِ","lam",[["لُؤْلُؤ","🦪","des perles"],["لَوْز","","des amandes"],["لَيْمُون","🍋","un citron"],["لَوْحَة","🖼️","un tableau"],["لُعْبَة","🧸","un jouet"],["لِسَان","👅","une langue"],["لَبَن","🥛","du lait (laban)"]]],
+ [9,"ن","النُّونِ","noun",[["نَخْلَة","🌴","un palmier"],["نَعَامَة","","une autruche"],["نَسْر","🦅","un aigle"],["نَاقَة","🐪","une chamelle"],["نَجْمَة","⭐","une étoile"],["نَحْلَة","🐝","une abeille"],["نُقُود","💵","de l'argent"]]],
+ [10,"ف","الفَاءِ","fa",[["فَانُوس","🏮","une lanterne"],["فَأْر","🐭","une souris"],["فِيل","🐘","un éléphant"],["فُلْفُل","🫑","un poivron"],["فَأْس","🪓","une hache"],["فُسْتُق","","des pistaches"],["فِنْجَان","☕","une tasse"],["فُرْشَاة","🪥","une brosse"],["فَرَاشَة","🦋","un papillon"]]]
+];
+LET.forEach(([w,l,name,fr,words])=>{
+  add(w,"ar",{t:"big",x:l},"مَا هٰذَا الحَرْفُ؟","C'est quelle lettre ?","حَرْفُ "+name,"La lettre "+fr);
+  const h=l==="أ"?"أَ، إِ، أُ":l+"َ، "+l+"ِ، "+l+"ُ";
+  add(w,"ar",{t:"big",x:l},"مَا أَصْوَاتُ هٰذَا الحَرْفِ؟","Quels sont ses sons ?",h,"Avec fatha, kasra, damma");
+  words.forEach(([ar,e,f])=>{
+    const fem=/ة$/.test(ar)||FEM.has(ar);
+    if(e)add(w,"ar",{t:"emo",x:e},fem?"مَا هٰذِهِ؟":"مَا هٰذَا؟",fem?"Qu'est-ce que c'est ? (féminin)":"Qu'est-ce que c'est ?",ar,f);
+    else add(w,"ar",{t:"word",x:ar},"اِقْرَأْ هٰذِهِ الكَلِمَةَ","Lis ce mot",ar,f);
+  });
+});
+add(2,"ar",{t:"line",x:"v"},"مَا هٰذَا الخَطُّ؟","C'est quelle ligne ?","خَطٌّ رَأْسِيٌّ","Une ligne verticale");
+add(2,"ar",{t:"line",x:"c"},"مَا هٰذَا الخَطُّ؟","C'est quelle ligne ?","خَطٌّ دَائِرِيٌّ","Une ligne ronde");
+const SIGHT=[[3,"الله","اللهُ","Allah"],[4,"أنا","أَنَا","moi"],[5,"أمي","أُمِّي","ma maman"],[5,"أحب","أُحِبُّ","j'aime"],[6,"ولد","وَلَدٌ","un garçon"],[6,"بنت","بِنْتٌ","une fille"],[7,"أبي","أَبِي","mon papa"],[7,"أخي","أَخِي","mon frère"],[8,"أختي","أُخْتِي","ma sœur"],[9,"نعم","نَعَمْ","oui"],[9,"لا","لَا","non"],[10,"أرى","أَرَى","je vois"]];
+SIGHT.forEach(([w,x,a,f])=>add(w,"ar",{t:"word",x},"اِقْرَأْ هٰذِهِ الكَلِمَةَ","Mot à lire d'un coup d'œil",a,f));
+/* Maths */
+const SH={c:["دَائِرَة","un cercle"],t:["مُثَلَّث","un triangle"],s:["مُرَبَّع","un carré"],r:["مُسْتَطِيل","un rectangle"]};
+[[2,"c"],[4,"c"],[5,"c"],[6,"t"],[7,"s"],[8,"r"]].forEach(([w,k])=>add(w,"ma",{t:"shape",x:k},"مَا هٰذَا الشَّكْلُ؟","C'est quelle forme ?",SH[k][0],SH[k][1]));
+const OBJ=["✏️","🍎","🧸","⭐","🍌","🚗","🐟"];
+[[2,3],[3,1],[4,2],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7]].forEach(([w,n],i)=>{
+  add(w,"ma",{t:"count",x:OBJ[i%OBJ.length],n},"كَمْ عَدَدُهَا؟","Il y en a combien ?",NUMW[n],NUMF[n]);
+  if(w>2)add(w,"ma",{t:"big",x:String(n)},"مَا هٰذَا الرَّقْمُ؟","C'est quel chiffre ?",NUMW[n],NUMF[n]);
+});
+add(8,"ma",{t:"big",x:"10"},"عُدَّ إِلَى عَشَرَةٍ","Compte jusqu'à dix","وَاحِد، اِثْنَان، ثَلَاثَة، أَرْبَعَة، خَمْسَة، سِتَّة، سَبْعَة، ثَمَانِيَة، تِسْعَة، عَشَرَة","De un à dix");
+add(9,"ma",{t:"more",x:"🍓",a:5,b:2},"أَيْنَ الأَكْثَرُ؟","Où y en a-t-il le plus ?","هُنَا","Il montre le groupe de 5 fraises");
+add(10,"ma",{t:"more",x:"🎈",a:3,b:6},"أَيْنَ الأَقَلُّ؟","Où y en a-t-il le moins ?","هُنَا","Il montre le groupe de 3 ballons");
+/* Sciences */
+[[2,"🪥","كَيْفَ نُنَظِّفُ أَسْنَانَنَا؟","Comment nettoie-t-on nos dents ?","بِالفُرْشَاةِ","Avec la brosse à dents"],
+ [2,"✂️","مَاذَا نَفْعَلُ بِالأَظَافِرِ الطَّوِيلَةِ؟","Que fait-on des ongles longs ?","نَقُصُّهَا","On les coupe"],
+ [2,"🗑️","أَيْنَ نَرْمِي النُّفَايَاتِ؟","Où jette-t-on les déchets ?","فِي سَلَّةِ المُهْمَلَاتِ","Dans la poubelle"],
+ [3,"😀","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","سَعِيدٌ","Content"],[3,"😢","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","حَزِينٌ","Triste"],[3,"😠","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","غَاضِبٌ","Fâché"],[3,"😨","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","خَائِفٌ","Il a peur"],[3,"😮","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","مُتَفَاجِئٌ","Surpris"],[3,"😌","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","هَادِئٌ","Calme"],
+ [4,"👁️","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","عَيْنٌ","Un œil"],[4,"👂","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","أُذُنٌ","Une oreille"],[4,"👃","مَا هٰذَا؟","Qu'est-ce que c'est ?","أَنْفٌ","Un nez"],[4,"👄","مَا هٰذَا؟","Qu'est-ce que c'est ?","فَمٌ","Une bouche"],[4,"✋","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","يَدٌ","Une main"],[4,"🦶","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","قَدَمٌ","Un pied"],
+ [5,"👀","بِمَاذَا تَرَى؟","Avec quoi tu vois ?","بِعَيْنَيَّ","Avec mes yeux"],[5,"👂","بِمَاذَا تَسْمَعُ؟","Avec quoi tu entends ?","بِأُذُنَيَّ","Avec mes oreilles"],[5,"👃","بِمَاذَا تَشُمُّ؟","Avec quoi tu sens les odeurs ?","بِأَنْفِي","Avec mon nez"],
+ [6,"👅","بِمَاذَا تَتَذَوَّقُ؟","Avec quoi tu goûtes ?","بِلِسَانِي","Avec ma langue"],[6,"✋","بِمَاذَا تَلْمِسُ؟","Avec quoi tu touches ?","بِيَدَيَّ","Avec mes mains"],
+ [7,"🐱","هَلِ القِطَّةُ كَائِنٌ حَيٌّ؟","Le chat est-il vivant ?","نَعَمْ","Oui"],[7,"🪨","هَلِ الحَجَرُ كَائِنٌ حَيٌّ؟","Le caillou est-il vivant ?","لَا","Non"],[7,"🌳","هَلِ الشَّجَرَةُ كَائِنٌ حَيٌّ؟","L'arbre est-il vivant ?","نَعَمْ","Oui"],[7,"🧸","هَلِ اللُّعْبَةُ كَائِنٌ حَيٌّ؟","Le jouet est-il vivant ?","لَا","Non"],
+ [8,"💧","مَاذَا يَحْتَاجُ الكَائِنُ الحَيُّ؟","De quoi a besoin un être vivant ?","المَاءَ وَالغِذَاءَ وَالهَوَاءَ","L'eau, la nourriture et l'air"],[8,"🌱","هَلْ تَحْتَاجُ النَّبْتَةُ إِلَى المَاءِ؟","La plante a-t-elle besoin d'eau ?","نَعَمْ","Oui"],
+ [9,"🌳","هَلِ الشَّجَرَةُ طَبِيعِيَّةٌ أَمْ مُصَنَّعَةٌ؟","L'arbre : naturel ou fabriqué ?","طَبِيعِيَّةٌ","Naturel"],[9,"🚗","هَلِ السَّيَّارَةُ طَبِيعِيَّةٌ أَمْ مُصَنَّعَةٌ؟","La voiture : naturelle ou fabriquée ?","مُصَنَّعَةٌ","Fabriquée"],[9,"☀️","هَلِ الشَّمْسُ طَبِيعِيَّةٌ أَمْ مُصَنَّعَةٌ؟","Le soleil : naturel ou fabriqué ?","طَبِيعِيَّةٌ","Naturel"],
+ [10,"☀️","مَا الَّذِي يُعْطِينَا الضَّوْءَ؟","Qu'est-ce qui nous donne la lumière ?","الشَّمْسُ وَالمِصْبَاحُ","Le soleil et la lampe"],[10,"🥁","هَلِ الطَّبْلُ يُعْطِي صَوْتًا أَمْ ضَوْءًا؟","Le tambour donne du son ou de la lumière ?","صَوْتًا","Du son"],[10,"💡","هَلِ المِصْبَاحُ يُعْطِي صَوْتًا أَمْ ضَوْءًا؟","La lampe donne du son ou de la lumière ?","ضَوْءًا","De la lumière"],[10,"🔔","هَلِ الجَرَسُ يُعْطِي صَوْتًا أَمْ ضَوْءًا؟","La cloche donne du son ou de la lumière ?","صَوْتًا","Du son"]
+].forEach(([w,e,q,qf,a,af])=>add(w,"sc",{t:"emo",x:e},q,qf,a,af));
+/* Émirats */
+[[2,"👨‍👩‍👧‍👦","مَنْ فِي عَائِلَتِكَ؟","Qui est dans ta famille ?","أَبِي، أُمِّي، أَخِي، أُخْتِي","Papa, maman, mon frère, ma sœur"],
+ [3,"🇦🇪","مَا أَلْوَانُ عَلَمِ الإِمَارَاتِ؟","Les couleurs du drapeau ?","أَحْمَرُ، أَخْضَرُ، أَبْيَضُ، أَسْوَدُ","Rouge, vert, blanc, noir"],
+ [3,"🇦🇪","مَنْ رَئِيسُ الدَّوْلَةِ؟","Qui est le président ?","الشَّيْخُ مُحَمَّدُ بْنُ زَايِدٍ","Cheikh Mohamed ben Zayed"],
+ [4,"🦅","مَا شِعَارُ الإِمَارَاتِ؟","Quel est l'emblème des Émirats ?","الصَّقْرُ","Le faucon"],
+ [5,"🇦🇪","مَنْ مُؤَسِّسُ الإِمَارَاتِ؟","Qui a fondé les Émirats ?","الشَّيْخُ زَايِدٌ","Cheikh Zayed"],
+ [5,"🪙","مَا عُمْلَةُ الإِمَارَاتِ؟","Quelle est la monnaie des Émirats ?","الدِّرْهَمُ","Le dirham"],
+ [9,"🗺️","كَمْ إِمَارَةً فِي الإِمَارَاتِ؟","Combien y a-t-il d'émirats ?","سَبْعُ إِمَارَاتٍ","Sept"],
+ [9,"🏛️","مَا عَاصِمَةُ الإِمَارَاتِ؟","Quelle est la capitale ?","أَبُو ظَبْي","Abou Dhabi"],
+ [9,"🎉","مَتَى عِيدُ الاتِّحَادِ؟","Quand est la fête de l'Union ?","الثَّانِي مِنْ دِيسَمْبِر","Le 2 décembre"],
+ [9,"🇦🇪","مَتَى يَوْمُ العَلَمِ؟","Quand est le jour du drapeau ?","الثَّالِثُ مِنْ نُوفَمْبِر","Le 3 novembre"],
+ [10,"⛺","الخَيْمَةُ: مِنَ المَاضِي أَمْ مِنَ الحَاضِرِ؟","La tente : du passé ou du présent ?","مِنَ المَاضِي","Du passé"],
+ [10,"🏙️","بُرْجُ خَلِيفَةَ: مِنَ المَاضِي أَمْ مِنَ الحَاضِرِ؟","Burj Khalifa : du passé ou du présent ?","مِنَ الحَاضِرِ","Du présent"],
+ [10,"🐪","عَلَى مَاذَا كَانَ النَّاسُ يُسَافِرُونَ فِي المَاضِي؟","Avant, sur quoi voyageait-on ?","عَلَى الجَمَلِ","À dos de chameau"]
+].forEach(([w,e,q,qf,a,af])=>add(w,"em",{t:"emo",x:e},q,qf,a,af));
+/* Religion */
+[[2,"🌍","مَنْ خَلَقَكَ؟","Qui t'a créé ?","اللهُ","Allah"],
+ [2,"👦","هَلْ أَنْتَ وَلَدٌ أَمْ بِنْتٌ؟","Tu es un garçon ou une fille ?","أَنَا وَلَدٌ","Je suis un garçon"],
+ [4,"🍽️","مَاذَا نَقُولُ قَبْلَ الأَكْلِ؟","Que dit-on avant de manger ?","اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ","L'invocation apprise à l'école"],
+ [4,"🍽️","مَاذَا نَقُولُ بَعْدَ الأَكْلِ؟","Et après avoir mangé ?","الحَمْدُ لِلّٰهِ","Al-hamdou lillah"],
+ [6,"👀","اُذْكُرْ نِعْمَةً مِنْ نِعَمِ اللهِ","Cite un bienfait d'Allah","عَيْنَايَ، أُذُنَايَ، يَدَايَ","Mes yeux, mes oreilles, mes mains…"],
+ [6,"🤲","كَيْفَ نَشْكُرُ اللهَ؟","Comment remercie-t-on Allah ?","نَقُولُ: الحَمْدُ لِلّٰهِ","On dit : al-hamdou lillah"],
+ [8,"🕌","مَنْ نَبِيُّنَا؟","Qui est notre Prophète ?","مُحَمَّدٌ ﷺ","Mouhammad ﷺ"],
+ [8,"🕌","مَا اسْمُ أَبِيهِ؟","Le nom de son père ?","عَبْدُ اللهِ","Abdoullah"],
+ [8,"🕌","مَا اسْمُ أُمِّهِ؟","Le nom de sa mère ?","آمِنَةُ","Amina"],
+ [8,"🕌","مَنْ جَدُّهُ؟","Qui est son grand-père ?","عَبْدُ المُطَّلِبِ","Abd al-Mouttalib"],
+ [8,"🕌","مَنْ عَمُّهُ؟","Qui est son oncle ?","أَبُو طَالِبٍ","Abou Talib"],
+ [8,"🕌","مَنْ زَوْجَتُهُ؟","Qui est son épouse ?","خَدِيجَةُ","Khadija"],
+ [8,"🕌","بِمَاذَا كَانَ يُلَقَّبُ؟","Comment le surnommait-on ?","الصَّادِقُ الأَمِينُ","Le véridique, le digne de confiance"],
+ [9,"🛡️","هَلِ الأَمْنُ نِعْمَةٌ؟","La sécurité est-elle un bienfait ?","نَعَمْ، الأَمْنُ نِعْمَةٌ مِنَ اللهِ","Oui, c'est un bienfait d'Allah"],
+ [10,"🤝","أَكْمِلْ: لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى…","Complète le hadith","يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","…qu'il aime pour son frère ce qu'il aime pour lui-même"]
+].forEach(([w,e,q,qf,a,af])=>add(w,"re",{t:"emo",x:e},q,qf,a,af));
+/* Anglais */
+const EN=[[3,"S",[["snake","🐍"],["spider","🕷️"]]],[4,"A",[["apple","🍎"],["ant","🐜"],["arm","💪"],["alligator","🐊"],["astronaut","🧑‍🚀"]]],[5,"T",[["tiger","🐯"],["tent","⛺"],["teacher","🧑‍🏫"],["turtle","🐢"],["tree","🌳"]]],[6,"I",[["igloo",""],["insect","🐞"],["iguana","🦎"],["ice cream","🍦"],["island","🏝️"]]],[8,"P",[]],[9,"N",[]],[10,"C",[["cat","🐱"],["cup","🥤"],["car","🚗"],["cake","🎂"],["cow","🐄"],["cookie","🍪"],["carrot","🥕"]]]];
+EN.forEach(([w,L,ws])=>{
+  add(w,"en",{t:"big",x:L+L.toLowerCase()},"What letter is this?","C'est quelle lettre ?",L+(ws[0]?", like "+ws[0][0]:""),"La lettre "+L,"en");
+  ws.forEach(([x,e])=>{const an=/^[aeiou]/.test(x)?"an":"a";if(e)add(w,"en",{t:"emo",x:e},"What is this?","Qu'est-ce que c'est ?","It's "+an+" "+x+".",x,"en");else add(w,"en",{t:"word",x},"Read this word.","Lis ce mot",x,x,"en")});
+});
+add(2,"en",{t:"emo",x:"👋"},"What is your name?","Comment tu t'appelles ?","My name is …","Je m'appelle…","en");
+[["school","🏫"],["book","📖"],["bag","🎒"]].forEach(([x,e])=>add(2,"en",{t:"emo",x:e},"What is this?","Qu'est-ce que c'est ?","It's a "+x+".",x,"en"));
+add(5,"en",{t:"emo",x:"🐯"},"What do you see?","Qu'est-ce que tu vois ?","I see a tiger.","Je vois un tigre","en");
+add(8,"en",{t:"emo",x:"🐱"},"What can you see?","Qu'est-ce que tu peux voir ?","I can see a cat.","Je peux voir un chat","en");
+add(9,"en",{t:"emo",x:"🍦"},"What do you like?","Qu'est-ce que tu aimes ?","I like ice cream.","J'aime la glace","en");
+[[8,"I"],[8,"see"],[8,"a"],[8,"an"],[8,"can"],[9,"like"]].forEach(([w,x])=>add(w,"en",{t:"word",x},"Read this word.","Mot à lire d'un coup d'œil",x,x,"en"));
+C.forEach(c=>c.id=c.w+"|"+c.s+"|"+c.q+"|"+c.a);
+const SIGHT_AR=SIGHT.map(s=>s[1]),SIGHT_EN=["I","see","a","an","can","like"];
+
+/* ---------- État ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let S={mode:"day",week:0,subj:"all",kid:{},mom:0,kidPts:0,chrono:{ar:[],en:[]}};
+try{const v=JSON.parse(localStorage.getItem("kg1")||"null");if(v&&v.kid)S=Object.assign(S,v)}catch(e){}
+const save=()=>{try{localStorage.setItem("kg1",JSON.stringify(S))}catch(e){}};
+let deck=[],pos=0,res=[],cur=null;
+function hud(){$("momPts").textContent="Maman : "+S.mom+" pts";$("kidPts").textContent="Fiston : "+S.kidPts+" ★";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.mode===S.mode))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function makeDeck(){
+  if(S.mode==="day"){
+    const miss=shuffle(C.filter(c=>S.kid[c.id]===0)),fresh=shuffle(C.filter(c=>S.kid[c.id]==null)),known=shuffle(C.filter(c=>S.kid[c.id]===1));
+    deck=[...miss.slice(0,4),...fresh,...known].slice(0,10);shuffle(deck);
+  }else{
+    deck=C.filter(c=>(!S.week||c.w===S.week)&&(S.subj==="all"||c.s===S.subj));
+  }
+  pos=0;res=[];cur=null;
+}
+
+/* ---------- Comparaison de ce qu'elle dit ---------- */
+const normAr=s=>s.replace(/ﷺ/g,"").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?،,.!؛:«»"…]/g," ").replace(/\s+/g," ").trim();
+const normEn=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[?!.,…]/g," ").replace(/\s+/g," ").trim();
+const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]};
+function grade(target,said,lang){
+  const n=lang==="en"?normEn:normAr,T=n(target).split(" ").filter(Boolean),H=n(said).split(" ").filter(Boolean),used=new Set();
+  const marks=T.map(t=>{let best=0,bi=-1;H.forEach((h,k)=>{if(used.has(k))return;const s=1-lev(t,h)/Math.max(t.length,h.length,1);if(s>best){best=s;bi=k}});if(best>=.5)used.add(bi);return best>=.75?"g":best>=.5?"a":"r"});
+  return {marks,score:Math.round(marks.reduce((t,m)=>t+(m==="g"?1:m==="a"?.5:0),0)/Math.max(marks.length,1)*100)};
+}
+
+/* ---------- Dessins ---------- */
+function visual(v){
+  if(v.t==="big")return `<div class="big" dir="auto">${esc(v.x)}</div>`;
+  if(v.t==="emo")return `<div class="emo" aria-hidden="true">${v.x}</div>`;
+  if(v.t==="word")return `<div class="wordv" dir="auto">${esc(v.x)}</div>`;
+  if(v.t==="count")return `<div class="group">${Array(v.n).fill(v.x).map(e=>`<span>${e}</span>`).join("")}</div>`;
+  if(v.t==="more")return `<div class="two"><div class="group">${Array(v.a).fill(v.x).join(" ")}</div><div class="group">${Array(v.b).fill(v.x).join(" ")}</div></div>`;
+  const st='fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"';
+  if(v.t==="shape"){const d={c:'<circle cx="85" cy="75" r="60"/>',t:'<path d="M85 12 L155 138 L15 138Z"/>',s:'<rect x="22" y="12" width="126" height="126" rx="4"/>',r:'<rect x="8" y="35" width="154" height="80" rx="4"/>'}[v.x];return `<svg viewBox="0 0 170 150" style="color:var(--c)"><g ${st}>${d}</g></svg>`}
+  if(v.t==="line")return `<svg viewBox="0 0 170 150" style="color:var(--c)"><g ${st}>${v.x==="v"?'<path d="M85 12 L85 138"/>':'<circle cx="85" cy="75" r="58"/>'}</g></svg>`;
+  return "";
+}
+
+/* ---------- Écrans ---------- */
+function filters(){
+  const wk=[0,2,3,4,5,6,7,8,9,10].map(w=>`<button class="chip ${S.week===w?"on":""}" data-week="${w}">${w?"Semaine "+w:"Toutes"}</button>`).join("");
+  const sb=[["all","Tout"],...Object.entries(SUB).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button class="chip ${S.subj===k?"on":""}" data-subj="${k}">${l}</button>`).join("");
+  return `<div class="filters">${wk}</div><div class="filters">${sb}</div>`;
+}
+const spk="🔊";
+function cardView(){
+  const c=deck[pos],col=SUB[c.s][1],m=$("main");
+  m.style.setProperty("--c",col);
+  const r=cur&&cur.res;
+  m.innerHTML=(S.mode==="week"?filters():"")+`
+  <div class="bar"><i style="width:${Math.round(pos/deck.length*100)}%"></i></div>
+  <article class="card">
+    <div class="tag"><span>${SUB[c.s][0]} · semaine ${c.w}</span><span>${pos+1} / ${deck.length}</span></div>
+    <div class="vis">${visual(c.v)}</div>
+    <div class="side">
+      <p class="lbl">À toi, maman : pose la question</p>
+      <p class="q" lang="${c.lang}" dir="${c.lang==="ar"?"rtl":"ltr"}">${esc(c.q)}</p>
+      <p class="fr">${esc(c.qf)}</p>
+      <div class="row"><button class="btn" id="hearQ">${spk} Écouter</button>${D?`<button class="btn" id="mic">🎤 Je la dis</button>`:""}</div>
+      ${cur&&cur.said?`<p class="heard">Entendu : <span dir="auto">${esc(cur.said)}</span></p>`:""}
+      ${r?`<p class="verdict" style="color:var(--${r.score>=80?"ok":r.score>=50?"mid":"bad"})">${r.score>=80?"Parfait, tu peux la poser ! +10":r.score>=50?"Presque ! +5. Réécoute les mots en couleur.":"Réécoute la question et réessaie."}</p><div class="words" dir="${c.lang==="ar"?"rtl":"ltr"}">${c.q.replace(/[؟?،,.!:…]/g,"").split(/\s+/).filter(Boolean).map((w,k)=>`<span class="w ${r.marks[k]||"r"}">${esc(w)}</span>`).join("")}</div>`:""}
+      ${!D?`<p class="note">Pour que le micro vérifie ta prononciation, ouvre cette page dans Chrome.</p>`:""}
+      ${cur&&cur.open?`<div class="ans"><p class="lbl">La réponse attendue</p><p class="q" lang="${c.lang}" dir="${c.lang==="ar"?"rtl":"ltr"}">${esc(c.a)}</p><p class="fr">${esc(c.af)}</p>
+        <div class="row"><button class="btn" id="hearA">${spk} Écouter la réponse</button></div>
+        <p class="lbl">Il a su répondre ?</p>
+        <div class="row"><button class="btn no" id="no">Pas encore</button><button class="btn ok" id="yes">Il a su !</button></div></div>`
+      :`<button class="btn go" id="show">Voir la réponse</button>`}
+    </div>
+  </article>`;
+}
+function endView(){
+  const m=$("main"),ok=res.filter(r=>r.ok).length,miss=res.filter(r=>!r.ok);
+  m.style.setProperty("--c","#e0a100");
+  m.innerHTML=(S.mode==="week"?filters():"")+`<div class="end"><b>${ok} / ${res.length} ★</b><span>${ok===res.length?"Bravo à vous deux, tout est su !":"Bien joué ! Voici ce qu'on reverra la prochaine fois :"}</span>
+  ${miss.length?`<ul class="list">${miss.map(r=>`<li><span class="ar" lang="${r.c.lang}" dir="auto">${esc(r.c.a)}</span>${esc(r.c.af)}</li>`).join("")}</ul>`:""}
+  <div class="row"><button class="btn go" id="again">${S.mode==="day"?"Nouvelle révision":"Recommencer"}</button></div></div>`;
+}
+function emptyView(){const m=$("main");m.style.setProperty("--c","#e0a100");m.innerHTML=filters()+`<div class="end"><span>Rien pour ce choix. Essaie une autre semaine ou une autre matière.</span></div>`}
+let T0=0,tick=null;
+function chronoView(lang){
+  lang=lang||chronoView.l||"ar";chronoView.l=lang;
+  const m=$("main"),words=lang==="ar"?SIGHT_AR:SIGHT_EN,hist=(S.chrono[lang]||[]).slice(-6).reverse();
+  m.style.setProperty("--c",lang==="ar"?SUB.ar[1]:SUB.en[1]);
+  m.innerHTML=`<div class="filters"><button class="chip ${lang==="ar"?"on":""}" data-chrono="ar">Mots arabes</button><button class="chip ${lang==="en"?"on":""}" data-chrono="en">Mots anglais</button></div>
+  <p class="note" style="margin-top:0">Comme demandé par l'école : lance le chrono, il lit tous les mots, puis appuie sur « Fini ».</p>
+  <div class="sight" dir="${lang==="ar"?"rtl":"ltr"}">${words.map(w=>`<span>${esc(w)}</span>`).join("")}</div>
+  <div class="timer" id="tm">${tick?"…":"0 s"}</div>
+  <div class="row"><button class="btn go" id="tgo">${tick?"Fini !":"Lancer le chrono"}</button></div>
+  ${hist.length?`<table><thead><tr><th>Date</th><th style="text-align:end">Temps</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${esc(h.d)}</td><td class="n">${h.s} s</td></tr>`).join("")}</tbody></table>`:`<p class="note">Ses temps s'afficheront ici, pour voir ses progrès.</p>`}`;
+}
+function render(){hud();if(S.mode==="chrono")return chronoView();if(!deck.length)return emptyView();if(pos>=deck.length)return endView();cardView()}
+function restart(){makeDeck();render();window.scrollTo(0,0)}
+
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  if(b.dataset.mode){S.mode=b.dataset.mode;save();if(tick){clearInterval(tick);tick=null}restart();return}
+  if(b.dataset.week!=null){S.week=+b.dataset.week;save();restart();return}
+  if(b.dataset.subj){S.subj=b.dataset.subj;save();restart();return}
+  if(b.dataset.chrono){if(tick){clearInterval(tick);tick=null}chronoView(b.dataset.chrono);return}
+  const c=deck[pos];
+  switch(b.id){
+    case"hearQ":speak(c.q,c.lang);break;
+    case"hearA":speak(c.a,c.lang);break;
+    case"show":cur=Object.assign(cur||{},{open:true});cardView();break;
+    case"yes":case"no":{const ok=b.id==="yes";S.kid[c.id]=ok?1:0;if(ok)S.kidPts++;res.push({c,ok});save();pos++;cur=null;render();window.scrollTo(0,0);break}
+    case"again":restart();break;
+    case"mic":mic(b,c);break;
+    case"tgo":
+      if(tick){clearInterval(tick);tick=null;const s=Math.round((Date.now()-T0)/1000),d=new Date();(S.chrono[chronoView.l]=S.chrono[chronoView.l]||[]).push({d:d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),s});save();chronoView()}
+      else{T0=Date.now();tick=setInterval(()=>{const el=$("tm");if(el)el.textContent=Math.floor((Date.now()-T0)/1000)+" s"},250);b.textContent="Fini !"}
+      break;
+  }
+});
+
+/* ---------- Voix et micro du navigateur ---------- */
+function toast(m){const el=$("toast");el.textContent=m;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,6000)}
+function speak(t,lang){
+  if(!("speechSynthesis" in window)){toast("Ce navigateur ne peut pas lire à voix haute. Ouvre la page dans Chrome.");return}
+  const re=lang==="en"?/^en/i:/^ar/i,vs=speechSynthesis.getVoices().filter(x=>re.test(x.lang));
+  const u=new SpeechSynthesisUtterance(t.replace(/ﷺ/g,"صلى الله عليه وسلم").replace(/…/g,""));
+  if(vs.length){u.voice=vs.find(x=>lang==="en"?/US|GB/.test(x.lang):/AE|SA/.test(x.lang))||vs[0];u.lang=u.voice.lang}else u.lang=lang==="en"?"en-US":"ar-AE";
+  u.rate=.85;let ok=false;u.onstart=()=>{ok=true};
+  u.onerror=()=>toast("Pas de voix "+(lang==="en"?"anglaise":"arabe")+" sur ce téléphone : Paramètres → Synthèse vocale → Moteur Google → installe la langue.");
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+  setTimeout(()=>{if(!ok&&!speechSynthesis.speaking)toast("La voix ne démarre pas. Vérifie que le téléphone n'est pas en silencieux.")},2500);
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const D=!!SR;let rec=null;
+function mic(b,c){
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang=c.lang==="en"?"en-US":"ar-AE";rec.interimResults=true;rec.continuous=false;
+  let said="";cur=Object.assign(cur||{},{said:"",res:null});
+  rec.onstart=()=>{b.classList.add("live");b.textContent="⏹ J'ai fini"};
+  rec.onresult=e=>{let fin="",tmp="";for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=" "+t;else tmp+=" "+t}if(fin)said=(said+fin).trim();const h=document.querySelector(".heard");if(h)h.textContent="Entendu : "+(said+" "+tmp).trim()};
+  rec.onerror=e=>{toast(({"not-allowed":"Autorise le micro : touche l'icône à gauche de l'adresse, puis Autorisations → Micro.","no-speech":"Je n'ai rien entendu, réessaie.","network":"Le micro a besoin d'Internet."})[e.error]||"Le micro a eu un souci, réessaie.")};
+  rec.onend=()=>{rec=null;if(said){const r=grade(c.q,said,c.lang);const prev=cur.best||0;cur.said=said;cur.res=r;const gain=(r.score>=80?10:r.score>=50?5:0)-(prev>=80?10:prev>=50?5:0);if(gain>0)S.mom+=gain;cur.best=Math.max(prev,r.score);save();hud()}cardView()};
+  try{rec.start()}catch(e){rec=null;toast("Le micro n'a pas démarré, réessaie.")}
+}
+
+restart();
+}
+</script>
+</body>
+</html>
