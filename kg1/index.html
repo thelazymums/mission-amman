@@ -47,7 +47,7 @@ main{max-width:720px;margin:0 auto;padding:16px max(4vw,14px) 48px}
 .vis svg{width:170px;height:150px}
 .side{padding:16px;display:grid;gap:10px}
 .lbl{font-size:14px;font-weight:700;color:var(--soft);margin:0}
-.q{font-size:clamp(26px,6.5vw,34px);font-weight:700;line-height:1.5;margin:0}
+.q{font-size:clamp(26px,6.5vw,34px);font-weight:700;line-height:1.5;margin:0;white-space:pre-line}
 .q[lang=ar]{direction:rtl;text-align:right}
 .fr{font-size:15px;color:var(--soft);margin:-6px 0 0}
 .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -96,17 +96,23 @@ td.n{text-align:end;white-space:nowrap;font-weight:700}
 
 <script>
 {
-/* ---------- Le programme, tiré des plans de la semaine ---------- */
-const SUB={ar:["Arabe","#d62839"],ma:["Maths","#1f6fd1"],sc:["Sciences","#12855a"],em:["Émirats","#3d3d3d"],re:["Religion","#0f8b8d"],en:["Anglais","#e07a00"]};
+/* ---------- Le programme complet, tiré des plans de la semaine 2 à 10 ---------- */
+const SUB={ar:["Arabe","#d62839"],ma:["Maths","#1f6fd1"],sc:["Sciences","#12855a"],em:["Émirats","#3d3d3d"],re:["Religion","#0f8b8d"],en:["Anglais","#e07a00"],fe:["Vendredis","#8e44ad"]};
 const C=[];
-const add=(w,s,v,q,qf,a,af,lang)=>C.push({w,s,v,q,qf,a,af,lang:lang||"ar"});
+const add=(w,s,v,q,qf,a,af,lang,n)=>C.push({w,s,v,q,qf,a,af,lang:lang||"ar",n});
+const emo=(w,s,list)=>list.forEach(([e,q,qf,a,af])=>add(w,s,{t:"emo",x:e},q,qf,a,af));
 const NUMW=["","وَاحِد","اِثْنَان","ثَلَاثَة","أَرْبَعَة","خَمْسَة","سِتَّة","سَبْعَة","ثَمَانِيَة","تِسْعَة","عَشَرَة"];
 const NUMF=["","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix"];
 const FEM=new Set(["بِنْت","أُذُن"]);
+const QN="La voix du téléphone aide à lire : ce n'est pas une récitation.";
+
+/* ===== ARABE ===== */
+add(2,"ar",{t:"line",x:"v"},"مَا هٰذَا الخَطُّ؟","C'est quelle ligne ?","خَطٌّ رَأْسِيٌّ","Une ligne verticale");
+add(2,"ar",{t:"line",x:"c"},"مَا هٰذَا الخَطُّ؟","C'est quelle ligne ?","خَطٌّ دَائِرِيٌّ","Une ligne ronde");
 const LET=[
- [3,"ب","البَاءِ","ba",[["بِنْت","👧","une fille"],["بَطَّة","🦆","un canard"],["بَقَرَة","🐄","une vache"],["بُرْتُقَالَة","🍊","une orange"],["بَيْضَة","🥚","un œuf"],["بِطِّيخ","🍉","une pastèque"],["بُرْج","🏙️","une tour"]]],
+ [3,"ب","البَاءِ","ba",[["بِنْت","👧","une fille"],["بَطَّة","🦆","un canard"],["بَقَرَة","🐄","une vache"],["بُرْتُقَالَة","🍊","une orange"],["بَيْضَة","🥚","un œuf"],["بِطِّيخ","🍉","une pastèque"],["بُرْج","🏙️","une tour (Burj Khalifa)"]]],
  [4,"أ","الأَلِفِ","alif",[["أَرْنَب","🐇","un lapin"],["أَسَد","🦁","un lion"],["أُخْطُبُوط","🐙","une pieuvre"],["أَنَانَاس","🍍","un ananas"],["أَبُو ظَبْي","","Abou Dhabi"],["أُذُن","👂","une oreille"]]],
- [5,"م","المِيمِ","mim",[["مِبْخَرَة","","un encensoir"],["مِرَشّ","","un aspersoir à eau de rose"],["مِفْتَاح","🔑","une clé"],["مِرْوَحَة","","un ventilateur"],["مَطْبَخ","🍳","une cuisine"],["مُهَرِّج","🤡","un clown"]]],
+ [5,"م","المِيمِ","mim",[["مِبْخَرَة","","un encensoir"],["مِرَشّ","","un aspersoir à eau de rose"],["مِفْتَاح","🔑","une clé"],["مِرْوَحَة","","un ventilateur"],["مَطْبَخ","🍳","une cuisine"],["مُهَرِّج","🤡","un clown"],["مَلْعَب","🏟️","un terrain de jeu"],["مِقَصّ","✂️","des ciseaux"],["مُثَلَّث","🔺","un triangle"]]],
  [6,"د","الدَّالِ","dal",[["دَلَّة","☕","une dallah (cafetière)"],["دِرْهَم","🪙","un dirham"],["دَرَّاجَة","🚲","un vélo"],["دِيك","🐓","un coq"],["دَجَاجَة","🐔","une poule"],["دُبّ","🐻","un ours"],["دُودَة","🪱","un ver"]]],
  [7,"س","السِّينِ","sin",[["سَيَّارَة","🚗","une voiture"],["سَمَكَة","🐟","un poisson"],["سَاعَة","⌚","une montre"],["سُلَحْفَاة","🐢","une tortue"],["سَلَّة","🧺","un panier"],["سَجَّادَة","","un tapis"],["سَعَف","🌴","des palmes"]]],
  [8,"ل","اللَّامِ","lam",[["لُؤْلُؤ","🦪","des perles"],["لَوْز","","des amandes"],["لَيْمُون","🍋","un citron"],["لَوْحَة","🖼️","un tableau"],["لُعْبَة","🧸","un jouet"],["لِسَان","👅","une langue"],["لَبَن","🥛","du lait (laban)"]]],
@@ -115,87 +121,194 @@ const LET=[
 ];
 LET.forEach(([w,l,name,fr,words])=>{
   add(w,"ar",{t:"big",x:l},"مَا هٰذَا الحَرْفُ؟","C'est quelle lettre ?","حَرْفُ "+name,"La lettre "+fr);
-  const h=l==="أ"?"أَ، إِ، أُ":l+"َ، "+l+"ِ، "+l+"ُ";
-  add(w,"ar",{t:"big",x:l},"مَا أَصْوَاتُ هٰذَا الحَرْفِ؟","Quels sont ses sons ?",h,"Avec fatha, kasra, damma");
+  const sy=l==="أ"?["أَ","إِ","أُ"]:[l+"َ",l+"ِ",l+"ُ"];
+  add(w,"ar",{t:"big",x:l},"مَا أَصْوَاتُ هٰذَا الحَرْفِ؟","Quels sont ses sons ?",sy.join("، "),"Avec fatha, kasra, damma");
+  [["الفَتْحَةِ","fatha"],["الكَسْرَةِ","kasra"],["الضَّمَّةِ","damma"]].forEach(([h,hf],k)=>add(w,"ar",{t:"big",x:sy[k]},"كَيْفَ نَقْرَأُ هٰذَا؟","Comment on lit ça ?",sy[k]+" (بِ"+h+")","« "+fr+" » avec la "+hf));
+  add(w,"ar",{t:"big",x:l},"اُذْكُرْ كَلِمَةً تَبْدَأُ بِحَرْفِ "+name,"Dis un mot qui commence par cette lettre",words.slice(0,3).map(x=>x[0]).join("، "),"Par exemple : "+words.slice(0,3).map(x=>x[2]).join(", "));
   words.forEach(([ar,e,f])=>{
     const fem=/ة$/.test(ar)||FEM.has(ar);
-    if(e)add(w,"ar",{t:"emo",x:e},fem?"مَا هٰذِهِ؟":"مَا هٰذَا؟",fem?"Qu'est-ce que c'est ? (féminin)":"Qu'est-ce que c'est ?",ar,f);
+    if(e)add(w,"ar",{t:"emo",x:e},fem?"مَا هٰذِهِ؟":"مَا هٰذَا؟","Qu'est-ce que c'est ?",ar,f);
     else add(w,"ar",{t:"word",x:ar},"اِقْرَأْ هٰذِهِ الكَلِمَةَ","Lis ce mot",ar,f);
   });
 });
-add(2,"ar",{t:"line",x:"v"},"مَا هٰذَا الخَطُّ؟","C'est quelle ligne ?","خَطٌّ رَأْسِيٌّ","Une ligne verticale");
-add(2,"ar",{t:"line",x:"c"},"مَا هٰذَا الخَطُّ؟","C'est quelle ligne ?","خَطٌّ دَائِرِيٌّ","Une ligne ronde");
+/* Où est la lettre dans le mot ? (semaines 8 à 10 : début, milieu, fin) */
+const POS={a:["فِي أَوَّلِ الكَلِمَةِ","Au début du mot"],m:["فِي وَسَطِ الكَلِمَةِ","Au milieu du mot"],z:["فِي آخِرِ الكَلِمَةِ","À la fin du mot"]};
+[[8,"اللَّامِ","لَيْمُون","a"],[8,"اللَّامِ","سَلَّة","m"],[8,"اللَّامِ","فِيل","z"],[8,"اللَّامِ","لَوْحَة","a"],[8,"اللَّامِ","سُلَحْفَاة","m"],
+ [9,"النُّونِ","نَجْمَة","a"],[9,"النُّونِ","أَرْنَب","m"],[9,"النُّونِ","لِسَان","z"],[9,"النُّونِ","نَخْلَة","a"],[9,"النُّونِ","لَبَن","z"],
+ [10,"الفَاءِ","فِيل","a"],[10,"الفَاءِ","مِفْتَاح","m"],[10,"الفَاءِ","سَعَف","z"],[10,"الفَاءِ","فَأْر","a"],[10,"الفَاءِ","سُلَحْفَاة","m"]
+].forEach(([w,n,x,p])=>add(w,"ar",{t:"word",x},"أَيْنَ حَرْفُ "+n+" فِي هٰذِهِ الكَلِمَةِ؟","Où est la lettre dans ce mot ?",POS[p][0],POS[p][1]));
+/* Mots à lire d'un coup d'œil */
 const SIGHT=[[3,"الله","اللهُ","Allah"],[4,"أنا","أَنَا","moi"],[5,"أمي","أُمِّي","ma maman"],[5,"أحب","أُحِبُّ","j'aime"],[6,"ولد","وَلَدٌ","un garçon"],[6,"بنت","بِنْتٌ","une fille"],[7,"أبي","أَبِي","mon papa"],[7,"أخي","أَخِي","mon frère"],[8,"أختي","أُخْتِي","ma sœur"],[9,"نعم","نَعَمْ","oui"],[9,"لا","لَا","non"],[10,"أرى","أَرَى","je vois"]];
 SIGHT.forEach(([w,x,a,f])=>add(w,"ar",{t:"word",x},"اِقْرَأْ هٰذِهِ الكَلِمَةَ","Mot à lire d'un coup d'œil",a,f));
-/* Maths */
+/* Petites phrases avec ces mots (semaine 8 : former des phrases à l'oral) */
+[[8,"أنا أحب أمي","أَنَا أُحِبُّ أُمِّي","J'aime ma maman"],[8,"أنا ولد","أَنَا وَلَدٌ","Je suis un garçon"],[8,"أحب أبي","أُحِبُّ أَبِي","J'aime mon papa"],[8,"أحب أخي وأختي","أُحِبُّ أَخِي وَأُخْتِي","J'aime mon frère et ma sœur"],[9,"نعم أحب الله","نَعَمْ، أُحِبُّ اللهَ","Oui, j'aime Allah"],[10,"أرى أمي","أَرَى أُمِّي","Je vois ma maman"],[10,"أرى بنت","أَرَى بِنْتًا","Je vois une fille"]
+].forEach(([w,x,a,f])=>add(w,"ar",{t:"word",x},"اِقْرَأْ هٰذِهِ الجُمْلَةَ","Lis cette petite phrase",a,f));
+
+/* ===== MATHS ===== */
 const SH={c:["دَائِرَة","un cercle"],t:["مُثَلَّث","un triangle"],s:["مُرَبَّع","un carré"],r:["مُسْتَطِيل","un rectangle"]};
 [[2,"c"],[4,"c"],[5,"c"],[6,"t"],[7,"s"],[8,"r"]].forEach(([w,k])=>add(w,"ma",{t:"shape",x:k},"مَا هٰذَا الشَّكْلُ؟","C'est quelle forme ?",SH[k][0],SH[k][1]));
-const OBJ=["✏️","🍎","🧸","⭐","🍌","🚗","🐟"];
-[[2,3],[3,1],[4,2],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7]].forEach(([w,n],i)=>{
+add(2,"ma",{t:"emo",x:"✏️✏️"},"كَمْ قَلَمًا؟","Combien de crayons ?","اِثْنَان","deux");
+const OBJ=["✏️","🍎","🧸","⭐","🍌","🚗","🐟","🎈","🍓","🌸"];
+[[2,3],[3,1],[4,2],[5,2],[6,3],[7,4],[8,5],[9,6],[10,7],[8,8],[9,9],[10,10]].forEach(([w,n],i)=>{
   add(w,"ma",{t:"count",x:OBJ[i%OBJ.length],n},"كَمْ عَدَدُهَا؟","Il y en a combien ?",NUMW[n],NUMF[n]);
-  if(w>2)add(w,"ma",{t:"big",x:String(n)},"مَا هٰذَا الرَّقْمُ؟","C'est quel chiffre ?",NUMW[n],NUMF[n]);
+  if(w>2&&n<=7)add(w,"ma",{t:"big",x:String(n)},"مَا هٰذَا الرَّقْمُ؟","C'est quel chiffre ?",NUMW[n],NUMF[n]);
 });
-add(8,"ma",{t:"big",x:"10"},"عُدَّ إِلَى عَشَرَةٍ","Compte jusqu'à dix","وَاحِد، اِثْنَان، ثَلَاثَة، أَرْبَعَة، خَمْسَة، سِتَّة، سَبْعَة، ثَمَانِيَة، تِسْعَة، عَشَرَة","De un à dix");
-add(9,"ma",{t:"more",x:"🍓",a:5,b:2},"أَيْنَ الأَكْثَرُ؟","Où y en a-t-il le plus ?","هُنَا","Il montre le groupe de 5 fraises");
-add(10,"ma",{t:"more",x:"🎈",a:3,b:6},"أَيْنَ الأَقَلُّ؟","Où y en a-t-il le moins ?","هُنَا","Il montre le groupe de 3 ballons");
-/* Sciences */
-[[2,"🪥","كَيْفَ نُنَظِّفُ أَسْنَانَنَا؟","Comment nettoie-t-on nos dents ?","بِالفُرْشَاةِ","Avec la brosse à dents"],
- [2,"✂️","مَاذَا نَفْعَلُ بِالأَظَافِرِ الطَّوِيلَةِ؟","Que fait-on des ongles longs ?","نَقُصُّهَا","On les coupe"],
- [2,"🗑️","أَيْنَ نَرْمِي النُّفَايَاتِ؟","Où jette-t-on les déchets ?","فِي سَلَّةِ المُهْمَلَاتِ","Dans la poubelle"],
- [3,"😀","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","سَعِيدٌ","Content"],[3,"😢","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","حَزِينٌ","Triste"],[3,"😠","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","غَاضِبٌ","Fâché"],[3,"😨","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","خَائِفٌ","Il a peur"],[3,"😮","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","مُتَفَاجِئٌ","Surpris"],[3,"😌","كَيْفَ يَشْعُرُ؟","Comment il se sent ?","هَادِئٌ","Calme"],
- [4,"👁️","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","عَيْنٌ","Un œil"],[4,"👂","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","أُذُنٌ","Une oreille"],[4,"👃","مَا هٰذَا؟","Qu'est-ce que c'est ?","أَنْفٌ","Un nez"],[4,"👄","مَا هٰذَا؟","Qu'est-ce que c'est ?","فَمٌ","Une bouche"],[4,"✋","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","يَدٌ","Une main"],[4,"🦶","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","قَدَمٌ","Un pied"],
- [5,"👀","بِمَاذَا تَرَى؟","Avec quoi tu vois ?","بِعَيْنَيَّ","Avec mes yeux"],[5,"👂","بِمَاذَا تَسْمَعُ؟","Avec quoi tu entends ?","بِأُذُنَيَّ","Avec mes oreilles"],[5,"👃","بِمَاذَا تَشُمُّ؟","Avec quoi tu sens les odeurs ?","بِأَنْفِي","Avec mon nez"],
- [6,"👅","بِمَاذَا تَتَذَوَّقُ؟","Avec quoi tu goûtes ?","بِلِسَانِي","Avec ma langue"],[6,"✋","بِمَاذَا تَلْمِسُ؟","Avec quoi tu touches ?","بِيَدَيَّ","Avec mes mains"],
- [7,"🐱","هَلِ القِطَّةُ كَائِنٌ حَيٌّ؟","Le chat est-il vivant ?","نَعَمْ","Oui"],[7,"🪨","هَلِ الحَجَرُ كَائِنٌ حَيٌّ؟","Le caillou est-il vivant ?","لَا","Non"],[7,"🌳","هَلِ الشَّجَرَةُ كَائِنٌ حَيٌّ؟","L'arbre est-il vivant ?","نَعَمْ","Oui"],[7,"🧸","هَلِ اللُّعْبَةُ كَائِنٌ حَيٌّ؟","Le jouet est-il vivant ?","لَا","Non"],
- [8,"💧","مَاذَا يَحْتَاجُ الكَائِنُ الحَيُّ؟","De quoi a besoin un être vivant ?","المَاءَ وَالغِذَاءَ وَالهَوَاءَ","L'eau, la nourriture et l'air"],[8,"🌱","هَلْ تَحْتَاجُ النَّبْتَةُ إِلَى المَاءِ؟","La plante a-t-elle besoin d'eau ?","نَعَمْ","Oui"],
- [9,"🌳","هَلِ الشَّجَرَةُ طَبِيعِيَّةٌ أَمْ مُصَنَّعَةٌ؟","L'arbre : naturel ou fabriqué ?","طَبِيعِيَّةٌ","Naturel"],[9,"🚗","هَلِ السَّيَّارَةُ طَبِيعِيَّةٌ أَمْ مُصَنَّعَةٌ؟","La voiture : naturelle ou fabriquée ?","مُصَنَّعَةٌ","Fabriquée"],[9,"☀️","هَلِ الشَّمْسُ طَبِيعِيَّةٌ أَمْ مُصَنَّعَةٌ؟","Le soleil : naturel ou fabriqué ?","طَبِيعِيَّةٌ","Naturel"],
- [10,"☀️","مَا الَّذِي يُعْطِينَا الضَّوْءَ؟","Qu'est-ce qui nous donne la lumière ?","الشَّمْسُ وَالمِصْبَاحُ","Le soleil et la lampe"],[10,"🥁","هَلِ الطَّبْلُ يُعْطِي صَوْتًا أَمْ ضَوْءًا؟","Le tambour donne du son ou de la lumière ?","صَوْتًا","Du son"],[10,"💡","هَلِ المِصْبَاحُ يُعْطِي صَوْتًا أَمْ ضَوْءًا؟","La lampe donne du son ou de la lumière ?","ضَوْءًا","De la lumière"],[10,"🔔","هَلِ الجَرَسُ يُعْطِي صَوْتًا أَمْ ضَوْءًا؟","La cloche donne du son ou de la lumière ?","صَوْتًا","Du son"]
-].forEach(([w,e,q,qf,a,af])=>add(w,"sc",{t:"emo",x:e},q,qf,a,af));
-/* Émirats */
-[[2,"👨‍👩‍👧‍👦","مَنْ فِي عَائِلَتِكَ؟","Qui est dans ta famille ?","أَبِي، أُمِّي، أَخِي، أُخْتِي","Papa, maman, mon frère, ma sœur"],
- [3,"🇦🇪","مَا أَلْوَانُ عَلَمِ الإِمَارَاتِ؟","Les couleurs du drapeau ?","أَحْمَرُ، أَخْضَرُ، أَبْيَضُ، أَسْوَدُ","Rouge, vert, blanc, noir"],
- [3,"🇦🇪","مَنْ رَئِيسُ الدَّوْلَةِ؟","Qui est le président ?","الشَّيْخُ مُحَمَّدُ بْنُ زَايِدٍ","Cheikh Mohamed ben Zayed"],
- [4,"🦅","مَا شِعَارُ الإِمَارَاتِ؟","Quel est l'emblème des Émirats ?","الصَّقْرُ","Le faucon"],
- [5,"🇦🇪","مَنْ مُؤَسِّسُ الإِمَارَاتِ؟","Qui a fondé les Émirats ?","الشَّيْخُ زَايِدٌ","Cheikh Zayed"],
- [5,"🪙","مَا عُمْلَةُ الإِمَارَاتِ؟","Quelle est la monnaie des Émirats ?","الدِّرْهَمُ","Le dirham"],
- [9,"🗺️","كَمْ إِمَارَةً فِي الإِمَارَاتِ؟","Combien y a-t-il d'émirats ?","سَبْعُ إِمَارَاتٍ","Sept"],
- [9,"🏛️","مَا عَاصِمَةُ الإِمَارَاتِ؟","Quelle est la capitale ?","أَبُو ظَبْي","Abou Dhabi"],
- [9,"🎉","مَتَى عِيدُ الاتِّحَادِ؟","Quand est la fête de l'Union ?","الثَّانِي مِنْ دِيسَمْبِر","Le 2 décembre"],
- [9,"🇦🇪","مَتَى يَوْمُ العَلَمِ؟","Quand est le jour du drapeau ?","الثَّالِثُ مِنْ نُوفَمْبِر","Le 3 novembre"],
- [10,"⛺","الخَيْمَةُ: مِنَ المَاضِي أَمْ مِنَ الحَاضِرِ؟","La tente : du passé ou du présent ?","مِنَ المَاضِي","Du passé"],
- [10,"🏙️","بُرْجُ خَلِيفَةَ: مِنَ المَاضِي أَمْ مِنَ الحَاضِرِ؟","Burj Khalifa : du passé ou du présent ?","مِنَ الحَاضِرِ","Du présent"],
- [10,"🐪","عَلَى مَاذَا كَانَ النَّاسُ يُسَافِرُونَ فِي المَاضِي؟","Avant, sur quoi voyageait-on ?","عَلَى الجَمَلِ","À dos de chameau"]
-].forEach(([w,e,q,qf,a,af])=>add(w,"em",{t:"emo",x:e},q,qf,a,af));
-/* Religion */
-[[2,"🌍","مَنْ خَلَقَكَ؟","Qui t'a créé ?","اللهُ","Allah"],
- [2,"👦","هَلْ أَنْتَ وَلَدٌ أَمْ بِنْتٌ؟","Tu es un garçon ou une fille ?","أَنَا وَلَدٌ","Je suis un garçon"],
- [4,"🍽️","مَاذَا نَقُولُ قَبْلَ الأَكْلِ؟","Que dit-on avant de manger ?","اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ","L'invocation apprise à l'école"],
- [4,"🍽️","مَاذَا نَقُولُ بَعْدَ الأَكْلِ؟","Et après avoir mangé ?","الحَمْدُ لِلّٰهِ","Al-hamdou lillah"],
- [6,"👀","اُذْكُرْ نِعْمَةً مِنْ نِعَمِ اللهِ","Cite un bienfait d'Allah","عَيْنَايَ، أُذُنَايَ، يَدَايَ","Mes yeux, mes oreilles, mes mains…"],
- [6,"🤲","كَيْفَ نَشْكُرُ اللهَ؟","Comment remercie-t-on Allah ?","نَقُولُ: الحَمْدُ لِلّٰهِ","On dit : al-hamdou lillah"],
- [8,"🕌","مَنْ نَبِيُّنَا؟","Qui est notre Prophète ?","مُحَمَّدٌ ﷺ","Mouhammad ﷺ"],
- [8,"🕌","مَا اسْمُ أَبِيهِ؟","Le nom de son père ?","عَبْدُ اللهِ","Abdoullah"],
- [8,"🕌","مَا اسْمُ أُمِّهِ؟","Le nom de sa mère ?","آمِنَةُ","Amina"],
- [8,"🕌","مَنْ جَدُّهُ؟","Qui est son grand-père ?","عَبْدُ المُطَّلِبِ","Abd al-Mouttalib"],
- [8,"🕌","مَنْ عَمُّهُ؟","Qui est son oncle ?","أَبُو طَالِبٍ","Abou Talib"],
- [8,"🕌","مَنْ زَوْجَتُهُ؟","Qui est son épouse ?","خَدِيجَةُ","Khadija"],
- [8,"🕌","بِمَاذَا كَانَ يُلَقَّبُ؟","Comment le surnommait-on ?","الصَّادِقُ الأَمِينُ","Le véridique, le digne de confiance"],
- [9,"🛡️","هَلِ الأَمْنُ نِعْمَةٌ؟","La sécurité est-elle un bienfait ?","نَعَمْ، الأَمْنُ نِعْمَةٌ مِنَ اللهِ","Oui, c'est un bienfait d'Allah"],
- [10,"🤝","أَكْمِلْ: لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى…","Complète le hadith","يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","…qu'il aime pour son frère ce qu'il aime pour lui-même"]
-].forEach(([w,e,q,qf,a,af])=>add(w,"re",{t:"emo",x:e},q,qf,a,af));
-/* Anglais */
-const EN=[[3,"S",[["snake","🐍"],["spider","🕷️"]]],[4,"A",[["apple","🍎"],["ant","🐜"],["arm","💪"],["alligator","🐊"],["astronaut","🧑‍🚀"]]],[5,"T",[["tiger","🐯"],["tent","⛺"],["teacher","🧑‍🏫"],["turtle","🐢"],["tree","🌳"]]],[6,"I",[["igloo",""],["insect","🐞"],["iguana","🦎"],["ice cream","🍦"],["island","🏝️"]]],[8,"P",[]],[9,"N",[]],[10,"C",[["cat","🐱"],["cup","🥤"],["car","🚗"],["cake","🎂"],["cow","🐄"],["cookie","🍪"],["carrot","🥕"]]]];
+add(8,"ma",{t:"big",x:"10"},"عُدَّ مِنْ وَاحِدٍ إِلَى عَشَرَةٍ","Compte de 1 à 10","وَاحِد، اِثْنَان، ثَلَاثَة، أَرْبَعَة، خَمْسَة، سِتَّة، سَبْعَة، ثَمَانِيَة، تِسْعَة، عَشَرَة","De un à dix");
+add(9,"ma",{t:"more",x:"🍓",a:5,b:2},"أَيْنَ الأَكْثَرُ؟","Où y en a-t-il le plus ?","هُنَا","Il montre le groupe de 5");
+add(9,"ma",{t:"more",x:"🐟",a:1,b:4},"أَيْنَ الأَقَلُّ؟","Où y en a-t-il le moins ?","هُنَا","Il montre le groupe de 1");
+add(10,"ma",{t:"more",x:"🎈",a:3,b:6},"أَيْنَ الأَقَلُّ؟","Où y en a-t-il le moins ?","هُنَا","Il montre le groupe de 3");
+add(10,"ma",{t:"more",x:"⭐",a:7,b:4},"أَيْنَ الأَكْثَرُ؟","Où y en a-t-il le plus ?","هُنَا","Il montre le groupe de 7");
+
+/* ===== SCIENCES ===== */
+emo(2,"sc",[
+ ["🧼","مَاذَا نَغْسِلُ بِالمَاءِ وَالصَّابُونِ؟","Que lave-t-on avec l'eau et le savon ?","أَيْدِيَنَا","Nos mains"],
+ ["🛁","هَيَّا نَكُونُ نَظِيفِينَ! مَاذَا نَفْعَلُ؟","Soyons propres ! Que fait-on ?","نَسْتَحِمُّ جَيِّدًا","On se lave bien"],
+ ["🪥","كَيْفَ نُنَظِّفُ أَسْنَانَنَا؟","Comment nettoie-t-on nos dents ?","بِالفُرْشَاةِ","Avec la brosse à dents"],
+ ["✂️","مَاذَا نَفْعَلُ بِالأَظَافِرِ الطَّوِيلَةِ؟","Que fait-on des ongles longs ?","نُقَلِّمُهَا","On les coupe"],
+ ["👕","كَيْفَ تَكُونُ مَلَابِسُنَا؟","Comment sont nos vêtements ?","نَظِيفَةً","Propres"],
+ ["🧹","كَيْفَ تَكُونُ غُرْفَتُكَ؟","Comment est ta chambre ?","نَظِيفَةً وَمُرَتَّبَةً","Propre et rangée"],
+ ["🗑️","أَيْنَ نَرْمِي النُّفَايَاتِ؟","Où jette-t-on les déchets ?","فِي المَكَانِ المُخَصَّصِ","À la poubelle"],
+ ["🧽","تَرْتِيبُ الغُرْفَةِ: نَظَافَةُ الجِسْمِ أَمْ نَظَافَةُ المَكَانِ؟","Ranger la chambre : propreté du corps ou du lieu ?","نَظَافَةُ المَكَانِ","Propreté du lieu"]]);
+[["😀","سَعَادَة","La joie"],["😢","حُزْن","La tristesse"],["😠","غَضَب","La colère"],["😨","خَوْف","La peur"],["😮","مُفَاجَأَة","La surprise"],["😌","هُدُوء","Le calme"]].forEach(([e,a,f])=>add(3,"sc",{t:"emo",x:e},"مَا هٰذَا الشُّعُورُ؟","C'est quelle émotion ?",a,f));
+add(3,"sc",{t:"emo",x:"💬"},"كَيْفَ تَشْعُرُ اليَوْمَ؟","Comment tu te sens aujourd'hui ?","أَنَا سَعِيدٌ","Je suis content (ou triste, fâché…)");
+emo(4,"sc",[
+ ["👁️","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","عَيْنٌ","Un œil"],["👂","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","أُذُنٌ","Une oreille"],["👃","مَا هٰذَا؟","Qu'est-ce que c'est ?","أَنْفٌ","Un nez"],["👄","مَا هٰذَا؟","Qu'est-ce que c'est ?","فَمٌ","Une bouche"],
+ ["✋","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","يَدٌ","Une main"],["🦶","مَا هٰذِهِ؟","Qu'est-ce que c'est ?","قَدَمٌ","Un pied"],["💇","مَا هٰذَا؟","Qu'est-ce que c'est ?","شَعْرٌ","Des cheveux"],
+ ["👦","أَيْنَ رَأْسُكَ؟","Où est ta tête ?","هٰذَا رَأْسِي","Il montre sa tête"],["👃","أَيْنَ أَنْفُكَ؟","Où est ton nez ?","هٰذَا أَنْفِي","Il montre son nez"]]);
+[["👀","البَصَرُ","La vue"],["👂","السَّمْعُ","L'ouïe"],["👃","الشَّمُّ","L'odorat"],["👅","الذَّوْقُ","Le goût"],["✋","اللَّمْسُ","Le toucher"]].forEach(([e,a,f])=>add(5,"sc",{t:"emo",x:e},"مَا اسْمُ هٰذِهِ الحَاسَّةِ؟","Comment s'appelle ce sens ?",a,f));
+add(5,"sc",{t:"emo",x:"🖐️"},"كَمْ حَاسَّةً عِنْدَنَا؟","Combien de sens avons-nous ?","خَمْسُ حَوَاسَّ","Cinq");
+emo(6,"sc",[
+ ["👀","بِمَاذَا تَرَى؟","Avec quoi tu vois ?","بِعَيْنَيَّ","Avec mes yeux"],["👂","بِمَاذَا تَسْمَعُ؟","Avec quoi tu entends ?","بِأُذُنَيَّ","Avec mes oreilles"],["👃","بِمَاذَا تَشُمُّ؟","Avec quoi tu sens les odeurs ?","بِأَنْفِي","Avec mon nez"],
+ ["👅","بِمَاذَا تَتَذَوَّقُ؟","Avec quoi tu goûtes ?","بِلِسَانِي","Avec ma langue"],["✋","بِمَاذَا تَلْمِسُ؟","Avec quoi tu touches ?","بِيَدَيَّ","Avec mes mains"],
+ ["🌹","بِأَيِّ حَاسَّةٍ نَشُمُّ الوَرْدَةَ؟","Avec quel sens sent-on la rose ?","الشَّمُّ","L'odorat"],["🍋","بِأَيِّ حَاسَّةٍ نَعْرِفُ طَعْمَ اللَّيْمُونِ؟","Avec quel sens connaît-on le goût du citron ?","الذَّوْقُ","Le goût"]]);
+[["🐱","القِطَّةُ","Le chat",1],["🪨","الحَجَرُ","Le caillou",0],["🌳","الشَّجَرَةُ","L'arbre",1],["🧸","اللُّعْبَةُ","Le jouet",0],["🐦","العُصْفُورُ","L'oiseau",1],["🚗","السَّيَّارَةُ","La voiture",0],["🌸","الوَرْدَةُ","La fleur",1],["⚽","الكُرَةُ","Le ballon",0]].forEach(([e,a,f,y])=>add(7,"sc",{t:"emo",x:e},"هَلِ "+a+" كَائِنٌ حَيٌّ؟",f+" est-il vivant ?",y?"نَعَمْ، كَائِنٌ حَيٌّ":"لَا، كَائِنٌ غَيْرُ حَيٍّ",y?"Oui, vivant":"Non, pas vivant"));
+emo(8,"sc",[
+ ["🌱","مَاذَا يَحْتَاجُ الكَائِنُ الحَيُّ؟","De quoi a besoin un être vivant ?","مَاءٌ، هَوَاءٌ، غِذَاءٌ، مَكَانٌ لِلْعَيْشِ، شَمْسٌ","Eau, air, nourriture, un endroit où vivre, soleil"],
+ ["💧","لِمَاذَا نَحْتَاجُ المَاءَ؟","Pourquoi a-t-on besoin d'eau ?","لِلشُّرْبِ وَالنُّمُوِّ","Pour boire et grandir"],
+ ["🌬️","لِمَاذَا نَحْتَاجُ الهَوَاءَ؟","Pourquoi a-t-on besoin d'air ?","لِنَتَنَفَّسَ","Pour respirer"],
+ ["🍎","لِمَاذَا نَحْتَاجُ الغِذَاءَ؟","Pourquoi a-t-on besoin de nourriture ?","يَمُدُّنَا بِالطَّاقَةِ","Il nous donne de l'énergie"],
+ ["🏠","لِمَاذَا نَحْتَاجُ بَيْتًا؟","Pourquoi a-t-on besoin d'une maison ?","مَكَانٌ آمِنٌ وَمُرِيحٌ لِلْعَيْشِ","Un endroit sûr pour vivre"],
+ ["☀️","لِمَاذَا نَحْتَاجُ الشَّمْسَ؟","Pourquoi a-t-on besoin du soleil ?","ضَوْءٌ وَدِفْءٌ لِلنُّمُوِّ","Lumière et chaleur pour grandir"]]);
+[["☀️",1,"Le soleil"],["🦁",1,"Le lion"],["🌳",1,"L'arbre"],["💧",1,"L'eau"],["🚗",0,"La voiture"],["🏠",0,"La maison"],["🔨",0,"Le marteau"],["👕",0,"Le t-shirt"]].forEach(([e,y,f])=>add(9,"sc",{t:"emo",x:e},"طَبِيعِيٌّ أَمْ مُصَنَّعٌ؟",f+" : naturel ou fabriqué ?",y?"طَبِيعِيٌّ، مِنْ خَلْقِ اللهِ":"مُصَنَّعٌ، مِنْ صُنْعِ الإِنْسَانِ",y?"Naturel, créé par Allah":"Fabriqué par l'homme"));
+[["☀️",1,"Le soleil"],["💡",1,"La lampe"],["🔦",1,"La lampe de poche"],["🥁",0,"Le tambour"],["🔔",0,"La cloche"],["🎸",0,"La guitare"],["🗣️",0,"Parler"]].forEach(([e,y,f])=>add(10,"sc",{t:"emo",x:e},"ضَوْءٌ أَمْ صَوْتٌ؟",f+" : lumière ou son ?",y?"ضَوْءٌ":"صَوْتٌ",y?"De la lumière":"Du son"));
+emo(10,"sc",[
+ ["☀️","مَا الَّذِي يُعْطِينَا الضَّوْءَ؟","Qu'est-ce qui nous donne la lumière ?","الشَّمْسُ وَالمِصْبَاحُ","Le soleil et la lampe"],
+ ["🌈","مَاذَا نَرَى فِي السَّمَاءِ بَعْدَ المَطَرِ؟","Que voit-on dans le ciel après la pluie ?","قَوْسَ قُزَحَ","Un arc-en-ciel"],
+ ["👂","مَاذَا تَسْمَعُ الآنَ؟","Qu'est-ce que tu entends là ?","أَسْمَعُ…","J'entends…"]]);
+
+/* ===== ÉMIRATS ===== */
+emo(2,"em",[
+ ["👋","مَا اسْمُكَ؟","Comment tu t'appelles ?","اِسْمِي…","Je m'appelle…"],
+ ["👨‍👩‍👧‍👦","مَنْ فِي عَائِلَتِكَ؟","Qui est dans ta famille ?","أَبِي، أُمِّي، أَخِي، أُخْتِي","Papa, maman, mon frère, ma sœur"],
+ ["👨","مَنْ هٰذَا؟","Qui est-ce ?","أَبِي","Mon papa"],["👩","مَنْ هٰذِهِ؟","Qui est-ce ?","أُمِّي","Ma maman"],["👦","مَنْ هٰذَا؟","Qui est-ce ?","أَخِي","Mon frère"],["👧","مَنْ هٰذِهِ؟","Qui est-ce ?","أُخْتِي","Ma sœur"]]);
+emo(3,"em",[
+ ["🇦🇪","مَا هٰذَا؟","Qu'est-ce que c'est ?","عَلَمُ الإِمَارَاتِ","Le drapeau des Émirats"],
+ ["🇦🇪","مَا أَلْوَانُ عَلَمِ الإِمَارَاتِ؟","Les couleurs du drapeau ?","أَحْمَرُ، أَخْضَرُ، أَبْيَضُ، أَسْوَدُ","Rouge, vert, blanc, noir"],
+ ["🇦🇪","مَنْ رَئِيسُ الدَّوْلَةِ؟","Qui est le président ?","الشَّيْخُ مُحَمَّدُ بْنُ زَايِدٍ","Cheikh Mohamed ben Zayed"]]);
+emo(4,"em",[["🦅","مَا شِعَارُ الإِمَارَاتِ؟","Quel est l'emblème des Émirats ?","الصَّقْرُ","Le faucon"]]);
+emo(5,"em",[["🇦🇪","مَنْ مُؤَسِّسُ الإِمَارَاتِ؟","Qui a fondé les Émirats ?","الشَّيْخُ زَايِدٌ رَحِمَهُ اللهُ","Cheikh Zayed, qu'Allah lui fasse miséricorde"]]);
+emo(6,"em",[["🪙","مَا العُمْلَةُ الوَطَنِيَّةُ؟","Quelle est la monnaie nationale ?","الدِّرْهَمُ الإِمَارَاتِيُّ","Le dirham émirien"]]);
+emo(7,"em",[
+ ["🇦🇪","مَا اسْمُ رَئِيسِ الدَّوْلَةِ كَامِلًا؟","Le nom complet du président ?","الشَّيْخُ مُحَمَّدُ بْنُ زَايِدٍ آلُ نَهْيَانَ","Cheikh Mohamed ben Zayed Al Nahyane"],
+ ["🇦🇪","مَا اسْمُ مُؤَسِّسِ الدَّوْلَةِ كَامِلًا؟","Le nom complet du fondateur ?","الشَّيْخُ زَايِدُ بْنُ سُلْطَانَ آلُ نَهْيَانَ","Cheikh Zayed ben Soultane Al Nahyane"],
+ ["⭐","اُذْكُرْ رُمُوزَ الإِمَارَاتِ","Cite les symboles des Émirats","العَلَمُ، الشِّعَارُ، الرَّئِيسُ، المُؤَسِّسُ، الدِّرْهَمُ","Le drapeau, l'emblème, le président, le fondateur, le dirham"]]);
+emo(9,"em",[
+ ["🗺️","كَمْ عَدَدُ الإِمَارَاتِ؟","Combien y a-t-il d'émirats ?","سَبْعُ إِمَارَاتٍ","Sept"],
+ ["🏛️","مَا عَاصِمَةُ الإِمَارَاتِ؟","Quelle est la capitale ?","أَبُو ظَبْي","Abou Dhabi"],
+ ["🗺️","اُذْكُرِ الإِمَارَاتِ السَّبْعَ","Cite les sept émirats","أَبُو ظَبْي، دُبَيّ، الشَّارِقَة، عَجْمَان، أُمّ القَيْوَيْن، رَأْس الخَيْمَة، الفُجَيْرَة","Abou Dhabi, Dubaï, Charjah, Ajman, Oumm al-Qaïwaïn, Ras el-Khaïmah, Foujaïrah"],
+ ["🏙️","فِي أَيِّ إِمَارَةٍ بُرْجُ خَلِيفَةَ؟","Dans quel émirat est Burj Khalifa ?","دُبَيّ","Dubaï"]]);
+[["أبو ظبي","أَبُو ظَبْي","Abou Dhabi"],["دبي","دُبَيّ","Dubaï"],["الشارقة","الشَّارِقَة","Charjah"],["عجمان","عَجْمَان","Ajman"],["أم القيوين","أُمّ القَيْوَيْن","Oumm al-Qaïwaïn"],["رأس الخيمة","رَأْس الخَيْمَة","Ras el-Khaïmah"],["الفجيرة","الفُجَيْرَة","Foujaïrah"]].forEach(([x,a,f])=>add(9,"em",{t:"word",x},"اِقْرَأِ اسْمَ هٰذِهِ الإِمَارَةِ","Lis le nom de cet émirat",a,f));
+emo(9,"em",[
+ ["🇦🇪","مَتَى يَوْمُ العَلَمِ؟","Quand est le jour du drapeau ?","الثَّالِثُ مِنْ نُوفَمْبِر","Le 3 novembre"],
+ ["🎖️","مَتَى يَوْمُ الشَّهِيدِ؟","Quand est le jour des martyrs ?","الثَّلَاثُونَ مِنْ نُوفَمْبِر","Le 30 novembre"],
+ ["🎉","مَتَى عِيدُ الاتِّحَادِ؟","Quand est la fête de l'Union ?","الثَّانِي مِنْ دِيسَمْبِر","Le 2 décembre"]]);
+emo(10,"em",[
+ ["⛺","أَيْنَ كَانَ النَّاسُ يَسْكُنُونَ فِي المَاضِي؟","Avant, où habitaient les gens ?","فِي بُيُوتِ الشَّعْرِ وَبُيُوتِ سَعَفِ النَّخْلِ","Sous des tentes et des maisons en palmes"],
+ ["🐪","عَلَى مَاذَا كَانَ النَّاسُ يُسَافِرُونَ فِي المَاضِي؟","Avant, sur quoi voyageait-on ?","عَلَى الجَمَلِ","À dos de chameau"],
+ ["⛺","الخَيْمَةُ: مِنَ المَاضِي أَمْ مِنَ الحَاضِرِ؟","La tente : du passé ou du présent ?","مِنَ المَاضِي","Du passé"],
+ ["🏙️","الأَبْرَاجُ الزُّجَاجِيَّةُ: مِنَ المَاضِي أَمْ مِنَ الحَاضِرِ؟","Les tours en verre : du passé ou du présent ?","مِنَ الحَاضِرِ","Du présent"],
+ ["🏙️","مَا اسْمُ أَطْوَلِ بُرْجٍ فِي الإِمَارَاتِ؟","Comment s'appelle la plus haute tour ?","بُرْجُ خَلِيفَةَ","Burj Khalifa"]]);
+
+/* ===== RELIGION ===== */
+emo(2,"re",[
+ ["🌍","مَنْ خَلَقَكَ؟","Qui t'a créé ?","اللهُ","Allah"],
+ ["🦁","مَنْ خَلَقَ الحَيَوَانَاتِ؟","Qui a créé les animaux ?","اللهُ خَلَقَ كُلَّ شَيْءٍ","Allah a tout créé"],
+ ["👦","هَلْ أَنْتَ وَلَدٌ أَمْ بِنْتٌ؟","Tu es un garçon ou une fille ?","أَنَا وَلَدٌ","Je suis un garçon"],
+ ["👫","اللهُ خَلَقَنَا ذَكَرًا وَ…","Allah nous a créés garçon et…","أُنْثَى","fille"]]);
+const SURA=(w,name,fr,ay)=>{
+  add(w,"re",{t:"emo",x:"📖"},"اِقْرَأْ "+name,"Récite "+fr,"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ\n"+ay.join("\n"),fr+" en entier","ar",QN);
+  ay.slice(0,-1).forEach((v,k)=>add(w,"re",{t:"emo",x:"📖"},"أَكْمِلْ: "+v,"Complète le verset suivant",ay[k+1],fr+", verset "+(k+2),"ar",QN));
+};
+SURA(3,"سُورَةَ الإِخْلَاصِ","la sourate Al-Ikhlas",["قُلْ هُوَ اللَّهُ أَحَدٌ","اللَّهُ الصَّمَدُ","لَمْ يَلِدْ وَلَمْ يُولَدْ","وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"]);
+emo(4,"re",[
+ ["🍽️","مَاذَا نَقُولُ قَبْلَ الأَكْلِ؟","Que dit-on avant de manger ?","اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ","L'invocation avant le repas"],
+ ["🍽️","مَاذَا نَقُولُ بَعْدَ الأَكْلِ؟","Et après avoir mangé ?","الحَمْدُ لِلّٰهِ","Al-hamdou lillah"]]);
+SURA(5,"سُورَةَ الفَاتِحَةِ","la sourate Al-Fatiha",["الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ","الرَّحْمَٰنِ الرَّحِيمِ","مَالِكِ يَوْمِ الدِّينِ","إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ"]);
+emo(6,"re",[
+ ["👀","اُذْكُرْ نِعْمَةً مِنْ نِعَمِ اللهِ","Cite un bienfait d'Allah","عَيْنَايَ، أُذُنَايَ، يَدَايَ","Mes yeux, mes oreilles, mes mains…"],
+ ["🤲","كَيْفَ نَشْكُرُ اللهَ؟","Comment remercie-t-on Allah ?","نَقُولُ: الحَمْدُ لِلّٰهِ","On dit : al-hamdou lillah"],
+ ["🧼","كَيْفَ نُحَافِظُ عَلَى أَجْسَامِنَا؟","Comment prend-on soin de notre corps ?","بِالنَّظَافَةِ","En restant propres"],
+ ["🏫","كَيْفَ يَكُونُ صَفُّنَا وَبَيْتُنَا؟","Comment sont notre classe et notre maison ?","نَظِيفَيْنِ","Propres"]]);
+SURA(7,"سُورَةَ النَّاسِ","la sourate An-Nas",["قُلْ أَعُوذُ بِرَبِّ النَّاسِ","مَلِكِ النَّاسِ","إِلَٰهِ النَّاسِ","مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ","الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ","مِنَ الْجِنَّةِ وَالنَّاسِ"]);
+emo(8,"re",[
+ ["🕌","مَنْ نَبِيُّنَا؟","Qui est notre Prophète ?","مُحَمَّدٌ ﷺ","Mouhammad ﷺ"],
+ ["🕌","مَنْ وَالِدُ النَّبِيِّ ﷺ؟","Qui est le père du Prophète ﷺ ?","عَبْدُ اللهِ بْنُ عَبْدِ المُطَّلِبِ","Abdoullah fils d'Abd al-Mouttalib"],
+ ["🕌","مَنْ أُمُّ النَّبِيِّ ﷺ؟","Qui est la mère du Prophète ﷺ ?","آمِنَةُ بِنْتُ وَهْبٍ","Amina fille de Wahb"],
+ ["🕌","مَنْ جَدُّ النَّبِيِّ ﷺ؟","Qui est le grand-père du Prophète ﷺ ?","عَبْدُ المُطَّلِبِ","Abd al-Mouttalib"],
+ ["🕌","مَنْ عَمُّ النَّبِيِّ ﷺ؟","Qui est l'oncle du Prophète ﷺ ?","أَبُو طَالِبٍ","Abou Talib"],
+ ["🕌","مَنْ زَوْجَةُ النَّبِيِّ ﷺ؟","Qui est l'épouse du Prophète ﷺ ?","خَدِيجَةُ بِنْتُ خُوَيْلِدٍ","Khadija fille de Khouwaylid"],
+ ["🕌","مَا صِفَاتُ النَّبِيِّ ﷺ؟","Quelles sont les qualités du Prophète ﷺ ?","الصَّادِقُ الأَمِينُ","Le véridique, le digne de confiance"]]);
+emo(9,"re",[
+ ["🛡️","هَلِ الأَمْنُ نِعْمَةٌ؟","La sécurité est-elle un bienfait ?","نَعَمْ، الأَمْنُ وَالأَمَانُ نِعْمَةٌ مِنَ اللهِ","Oui, c'est un bienfait d'Allah"],
+ ["🇦🇪","هَلْ تُحِبُّ وَطَنَكَ؟","Tu aimes ton pays ?","نَعَمْ، أُحِبُّ وَطَنِي","Oui, j'aime mon pays"]]);
+emo(10,"re",[
+ ["🤝","اِقْرَأِ الحَدِيثَ","Récite le hadith","لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","« Aucun de vous n'est croyant tant qu'il n'aime pas pour son frère ce qu'il aime pour lui-même »"],
+ ["🤝","أَكْمِلْ: لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى…","Complète le hadith","يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ","…qu'il aime pour son frère ce qu'il aime pour lui-même"],
+ ["🤝","مَنْ قَالَ هٰذَا الحَدِيثَ؟","Qui a dit ce hadith ?","النَّبِيُّ مُحَمَّدٌ ﷺ","Le Prophète Mouhammad ﷺ"]]);
+
+/* ===== ANGLAIS ===== */
+const EN=[
+ [3,"S",[["sun","☀️"],["seal","🦭"],["soap","🧼"],["star","⭐"],["snake","🐍"],["spider","🕷️"]]],
+ [4,"A",[["apple","🍎"],["ant","🐜"],["ax","🪓"],["arm","💪"],["alligator","🐊"],["astronaut","🧑‍🚀"]]],
+ [5,"T",[["tiger","🐯"],["tent","⛺"],["teacher","🧑‍🏫"],["turtle","🐢"],["tree","🌳"],["table",""]]],
+ [6,"I",[["igloo",""],["insect","🐞"],["iguana","🦎"],["ink",""],["ice cream","🍦"],["island","🏝️"]]],
+ [8,"P",[["peach","🍑"],["pen","🖊️"],["panda","🐼"],["pineapple","🍍"],["pizza","🍕"],["pencil","✏️"],["parrot","🦜"]]],
+ [9,"N",[["net","🥅"],["nest","🪺"],["nose","👃"],["nut","🥜"],["no",""]]],
+ [10,"C",[["cat","🐱"],["cup","🥤"],["car","🚗"],["cake","🎂"],["cow","🐄"],["cookie","🍪"],["carrot","🥕"]]]];
 EN.forEach(([w,L,ws])=>{
-  add(w,"en",{t:"big",x:L+L.toLowerCase()},"What letter is this?","C'est quelle lettre ?",L+(ws[0]?", like "+ws[0][0]:""),"La lettre "+L,"en");
-  ws.forEach(([x,e])=>{const an=/^[aeiou]/.test(x)?"an":"a";if(e)add(w,"en",{t:"emo",x:e},"What is this?","Qu'est-ce que c'est ?","It's "+an+" "+x+".",x,"en");else add(w,"en",{t:"word",x},"Read this word.","Lis ce mot",x,x,"en")});
+  add(w,"en",{t:"big",x:L+L.toLowerCase()},"What letter is this?","C'est quelle lettre ?",L+", "+L.toLowerCase()+", like "+ws[0][0],"La lettre "+L,"en");
+  add(w,"en",{t:"big",x:L+L.toLowerCase()},"Say a word that starts with "+L+".","Dis un mot qui commence par "+L,ws.slice(0,3).map(x=>x[0]).join(", "),"Par exemple","en");
+  ws.forEach(([x,e])=>{const an=/^[aeiou]/.test(x)?"an":"a";if(e)add(w,"en",{t:"emo",x:e},"What is this?","Qu'est-ce que c'est ?",x==="no"?x:"It's "+an+" "+x+".",x,"en");else add(w,"en",{t:"word",x},"Read this word.","Lis ce mot",x,x,"en")});
 });
 add(2,"en",{t:"emo",x:"👋"},"What is your name?","Comment tu t'appelles ?","My name is …","Je m'appelle…","en");
-[["school","🏫"],["book","📖"],["bag","🎒"]].forEach(([x,e])=>add(2,"en",{t:"emo",x:e},"What is this?","Qu'est-ce que c'est ?","It's a "+x+".",x,"en"));
+[["school","🏫"],["book","📖"],["bag","🎒"],["teacher","🧑‍🏫"],["friend","🧒"],["classroom",""]].forEach(([x,e])=>e?add(2,"en",{t:"emo",x:e},x==="friend"?"Who is this?":"What is this?",x==="friend"?"Qui est-ce ?":"Qu'est-ce que c'est ?",x==="friend"?"My friend.":x==="teacher"?"My teacher.":"It's a "+x+".",x,"en"):add(2,"en",{t:"word",x},"Read this word.","Lis ce mot",x,"la classe","en"));
+/* Semaine 7 : révision des lettres et de leur son au début du mot */
+[["apple","🍎","a"],["ant","🐜","a"],["sun","☀️","s"],["snake","🐍","s"],["tiger","🐯","t"],["turtle","🐢","t"],["iguana","🦎","i"],["igloo","","i"]].forEach(([x,e,s])=>add(7,"en",e?{t:"emo",x:e}:{t:"word",x},"What sound does "+x+" start with?","Par quel son commence « "+x+" » ?",s+", "+s+", "+x,"Le son « "+s+" »","en"));
+[[7,"A"],[7,"S"],[7,"T"],[7,"I"]].forEach(([w,L])=>add(w,"en",{t:"big",x:L.toLowerCase()},"What letter is this?","C'est quelle lettre ? (minuscule)",L.toLowerCase()+", small "+L,"La lettre "+L+" en minuscule","en"));
 add(5,"en",{t:"emo",x:"🐯"},"What do you see?","Qu'est-ce que tu vois ?","I see a tiger.","Je vois un tigre","en");
-add(8,"en",{t:"emo",x:"🐱"},"What can you see?","Qu'est-ce que tu peux voir ?","I can see a cat.","Je peux voir un chat","en");
+add(6,"en",{t:"emo",x:"🏝️"},"What do you see?","Qu'est-ce que tu vois ?","I see an island.","Je vois une île","en");
+add(8,"en",{t:"emo",x:"🐼"},"What can you see?","Qu'est-ce que tu peux voir ?","I can see a panda.","Je peux voir un panda","en");
+add(9,"en",{t:"emo",x:"🪺"},"What can you see?","Qu'est-ce que tu peux voir ?","I can see a nest.","Je peux voir un nid","en");
 add(9,"en",{t:"emo",x:"🍦"},"What do you like?","Qu'est-ce que tu aimes ?","I like ice cream.","J'aime la glace","en");
+add(10,"en",{t:"emo",x:"🐱"},"What can you see?","Qu'est-ce que tu peux voir ?","I can see a cat.","Je peux voir un chat","en");
+add(10,"en",{t:"emo",x:"🎂"},"What do you like?","Qu'est-ce que tu aimes ?","I like cake.","J'aime le gâteau","en");
 [[8,"I"],[8,"see"],[8,"a"],[8,"an"],[8,"can"],[9,"like"]].forEach(([w,x])=>add(w,"en",{t:"word",x},"Read this word.","Mot à lire d'un coup d'œil",x,x,"en"));
-C.forEach(c=>c.id=c.w+"|"+c.s+"|"+c.q+"|"+c.a);
+[[8,"I can see a pen."],[9,"I like pizza."],[10,"I see a car."]].forEach(([w,x])=>add(w,"en",{t:"word",x},"Read this sentence.","Lis cette petite phrase",x,x,"en"));
+
+/* ===== VENDREDIS (activités de l'école) ===== */
+[[2,"🔴","أَحْمَرُ","Rouge (journée rouge)"],[4,"🟡","أَصْفَرُ","Jaune (journée jaune)"],[5,"🔵","أَزْرَقُ","Bleu (journée bleue)"]].forEach(([w,e,a,f])=>add(w,"fe",{t:"emo",x:e},"مَا هٰذَا اللَّوْنُ؟","C'est quelle couleur ?",a,f));
+emo(2,"fe",[["🍓","مَا لَوْنُ الفَرَاوْلَةِ؟","De quelle couleur est la fraise ?","أَحْمَرُ","Rouge"]]);
+emo(3,"fe",[["🤡","مَنْ هٰذَا؟","Qui est-ce ?","مُهَرِّجٌ","Un clown (concours du plus beau clown)"]]);
+emo(4,"fe",[["🍌","مَا لَوْنُ المَوْزِ؟","De quelle couleur est la banane ?","أَصْفَرُ","Jaune"]]);
+emo(5,"fe",[["🌊","مَا لَوْنُ البَحْرِ؟","De quelle couleur est la mer ?","أَزْرَقُ","Bleu"]]);
+emo(6,"fe",[
+ ["🥕","هَلِ الجَزَرُ غِذَاءٌ صِحِّيٌّ؟","La carotte : un aliment sain ?","نَعَمْ","Oui"],
+ ["🍭","هَلِ الحَلْوَى غِذَاءٌ صِحِّيٌّ؟","Les bonbons : un aliment sain ?","لَا","Non"],
+ ["🍎","هَلِ التُّفَّاحُ غِذَاءٌ صِحِّيٌّ؟","La pomme : un aliment sain ?","نَعَمْ","Oui"]]);
+emo(7,"fe",[["♻️","مَاذَا صَنَعْنَا مِنَ الأَشْيَاءِ القَدِيمَةِ؟","Qu'a-t-on fabriqué avec des objets recyclés ?","حَقِيبَةً عَجِيبَةً","Un sac magique"]]);
+emo(10,"fe",[["🇦🇪","مَاذَا نَحْتَفِلُ فِي ٢ دِيسَمْبِر؟","Que fête-t-on le 2 décembre ?","اليَوْمَ الوَطَنِيَّ","La fête nationale"]]);
+
+C.forEach(c=>c.id=c.w+"|"+c.s+"|"+c.q+"|"+c.a+"|"+c.v.x);
 const SIGHT_AR=SIGHT.map(s=>s[1]),SIGHT_EN=["I","see","a","an","can","like"];
 
 /* ---------- État ---------- */
@@ -260,6 +373,7 @@ function cardView(){
       <p class="lbl">À toi, maman : pose la question</p>
       <p class="q" lang="${c.lang}" dir="${c.lang==="ar"?"rtl":"ltr"}">${esc(c.q)}</p>
       <p class="fr">${esc(c.qf)}</p>
+      ${c.n?`<p class="note" style="margin:0">${esc(c.n)}</p>`:""}
       <div class="row"><button class="btn" id="hearQ">${spk} Écouter</button>${D?`<button class="btn" id="mic">🎤 Je la dis</button>`:""}</div>
       ${cur&&cur.said?`<p class="heard">Entendu : <span dir="auto">${esc(cur.said)}</span></p>`:""}
       ${r?`<p class="verdict" style="color:var(--${r.score>=80?"ok":r.score>=50?"mid":"bad"})">${r.score>=80?"Parfait, tu peux la poser ! +10":r.score>=50?"Presque ! +5. Réécoute les mots en couleur.":"Réécoute la question et réessaie."}</p><div class="words" dir="${c.lang==="ar"?"rtl":"ltr"}">${c.q.replace(/[؟?،,.!:…]/g,"").split(/\s+/).filter(Boolean).map((w,k)=>`<span class="w ${r.marks[k]||"r"}">${esc(w)}</span>`).join("")}</div>`:""}
