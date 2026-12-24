@@ -26,6 +26,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 "Readex Pro",system-ui,
 .hud{position:absolute;top:12px;left:max(4vw,14px);right:max(4vw,14px);display:flex;justify-content:space-between;align-items:start;gap:10px;color:#fff}
 .hud h1{margin:0;font-size:clamp(26px,4vw,40px);line-height:1.05;letter-spacing:-.02em;text-shadow:0 1px 8px #0004}
 .pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
+.gbtn{border:1.5px solid #fff8;color:inherit;font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:32px}
 .pill{background:#0006;backdrop-filter:blur(4px);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;white-space:nowrap}
 .stops{display:flex;gap:6px;padding:12px max(4vw,14px);overflow-x:auto;border-bottom:1px solid var(--line);scroll-snap-type:x mandatory}
 .stop{flex:none;scroll-snap-align:start;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Readex Pro",sans-serif;cursor:pointer}
@@ -84,7 +85,7 @@ textarea:focus-visible,button:focus-visible{outline:3px solid var(--mid);outline
   <svg id="sky" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1200 250" aria-label="Amman au coucher du soleil"></svg>
   <div class="hud">
     <h1>Mission Amman</h1>
-    <div class="pills"><span class="pill" id="pts">0 point</span><span class="pill" id="streak">Série : 0 jour</span></div>
+    <div class="pills"><span class="pill" id="pts">0 point</span><span class="pill" id="streak">Série : 0 jour</span><button class="pill gbtn" id="gender" aria-label="Changer : dialogues pour une femme ou pour un homme">👩 Femme</button></div>
   </div>
 </div>
 <nav class="stops" id="stops" aria-label="Épisodes"></nav>
@@ -97,7 +98,7 @@ textarea:focus-visible,button:focus-visible{outline:3px solid var(--mid);outline
 
 <script>
 {
-const E=[
+const E0=[
 {ar:"التَّكْسي",fr:"L'arrivée",intro:"Tu viens d'atterrir à Amman. Un taxi jaune t'attend.",word:["تِكْرَمي","« avec plaisir », dit à une femme (تِكْرَم à un homme)"],L:[
  ["npc","أبو خالد","أَهْلا وْسَهْلا! وين بِدِّك تْروحي؟","Bienvenue ! Tu veux aller où ?"],
  ["me","بِدّي أَروح عَجَبَل عَمّان، لَوْ سَمَحِت","Je voudrais aller à Jabal Amman, s'il vous plaît."],
@@ -166,6 +167,9 @@ const E=[
  ["npc","أبو خالد","والله! وْهَسّا تَعالي، الخَزْنِة وَرا هالزّاوْيَة","Je te jure ! Et maintenant viens, le Trésor est juste derrière ce virage."],
  ["me","يا الله، إِشي بِجَنِّن!","Mon Dieu, c'est incroyable !"]]}
 ];
+const MASC={"أَهْلا وْسَهْلا! وين بِدِّك تْروحي؟":"أَهْلا وْسَهْلا! وين بِدَّك تْروح؟","تِكْرَمي! أَوَّل مَرَّة بِالأُرْدُن؟":"تِكْرَم! أَوَّل مَرَّة بِالأُرْدُن؟","وْصِلْنا! نَوَّرْتي الأُرْدُن":"وْصِلْنا! نَوَّرْت الأُرْدُن","أَهْلين! شو بِدِّك؟":"أَهْلين! شو بِدَّك؟","بِدِّك حارّ وَلّا لأ؟":"بِدَّك حارّ وَلّا لأ؟","مَرْحَبا حَبيبْتي! إِنْتِ الجارَة الجْديدَة؟":"مَرْحَبا حَبيبي! إِنْتَ الجار الجْديد؟","يا أَهْلا! عِنْدِك وْلاد؟":"يا أَهْلا! عِنْدَك وْلاد؟","الله يْخَلّيلِك ياه! تَعالي اشْرَبي عِنّا قَهْوَة":"الله يْخَلّيلَك ياه! تَعال اشْرَب عِنّا قَهْوَة","تْفَضَّلي يا خالْتي!":"تْفَضَّل يا عَمّي!","مِشان عْيونِك!":"مِشان عْيونَك!","أَهْلا وْسَهْلا، تْفَضَّلي!":"أَهْلا وْسَهْلا، تْفَضَّل!","هاد مَنْسَف، أَكْلِتْنا الأُرْدُنِيّة. ذوقي!":"هاد مَنْسَف، أَكْلِتْنا الأُرْدُنِيّة. ذوق!","شوفي السَّما! زَمان، البَدو كانوا يِمْشوا بِاللّيل عَلى النُّجوم":"شوف السَّما! زَمان، البَدو كانوا يِمْشوا بِاللّيل عَلى النُّجوم","شايْفِة هَديك النِّجْمَة؟ اسِمْها الجَدي. دايْمًا بِتْكون بِالشَّمال":"شايِف هَديك النِّجْمَة؟ اسِمْها الجَدي. دايْمًا بِتْكون بِالشَّمال","تَعالي نِشْرَب شاي عَالنّار":"تَعال نِشْرَب شاي عَالنّار","في الوَعِل النّوبي. شوفي، هْناك عَالصَّخِر!":"في الوَعِل النّوبي. شوف، هْناك عَالصَّخِر!","نامي عَالمَيّ وْما تْخافي، ما رَح تِغْرَقي!":"نام عَالمَيّ وْما تْخاف، ما رَح تِغْرَق!","شايْفِة هاي القَناة بِالصَّخِر؟ الأَنْباط حَفَروها مِن أَلْفين سَنِة":"شايِف هاي القَناة بِالصَّخِر؟ الأَنْباط حَفَروها مِن أَلْفين سَنِة","والله! وْهَسّا تَعالي، الخَزْنِة وَرا هالزّاوْيَة":"والله! وْهَسّا تَعال، الخَزْنِة وَرا هالزّاوْيَة","آه، أَنا ساكْنَة هون مِن مْبارِح":"آه، أَنا ساكِن هون مِن مْبارِح","Non, je suis déjà venue.":"Non, je suis déjà venu.","Bonjour ma chérie ! C'est toi la nouvelle voisine ?":"Bonjour mon chéri ! C'est toi le nouveau voisin ?","Je vous en prie, tante !":"Je vous en prie, tonton !","تِكْرَمي":"تِكْرَم","« avec plaisir », dit à une femme (تِكْرَم à un homme)":"« avec plaisir », dit à un homme (تِكْرَمي à une femme)"};
+let E=E0;
+const applyG=()=>{E=S.g==="m"?JSON.parse(JSON.stringify(E0),(k,v)=>typeof v==="string"&&MASC[v]?MASC[v]:v):E0;const g=document.getElementById("gender");if(g)g.textContent=S.g==="m"?"👨 Homme":"👩 Femme"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const norm=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[؟?،,.!؛:«»"]/g," ").replace(/\s+/g," ").trim();
@@ -220,7 +224,7 @@ function render(){
   <p class="target" lang="ar">${ar}</p>
   <div class="row" style="justify-content:center"><button class="ic" id="hear" ${canSpeak()?"":"hidden"}>${spk} Écouter</button><button class="ic" id="tfr">Traduction</button></div>
   <p class="hint" id="trad" hidden>${fr}</p>
-  <textarea id="said" dir="rtl" lang="ar" placeholder="اضغطي على الميكروفون…">${esc(cur.said)}</textarea>
+  <textarea id="said" dir="rtl" lang="ar" placeholder="${S.g==="m"?"اضغط":"اضغطي"} على الميكروفون…">${esc(cur.said)}</textarea>
   <p class="hint" id="hint">Appuie sur « Parler » et dis la phrase en arabe. La première fois, Chrome te demande d'autoriser le micro.</p>
   ${r?`<p class="verdict" style="color:var(--${r.score>=80?"ok":r.score>=50?"mid":"red"})">${r.score>=80?"Parfait ! +10":r.score>=50?"Presque ! +5":"Pas encore… réessaie"}</p><div class="words">${ar.replace(/[؟،!.]/g,"").split(/\s+/).filter(Boolean).map((w,k)=>`<span class="w ${r.marks[k]||"r"}">${w}</span>`).join("")}</div>`:""}
   <div class="row">${D?`<button class="btn" id="mic">Parler</button>`:""}
@@ -247,6 +251,7 @@ function check(){
 }
 document.addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
+  if(b.id==="gender"){S.g=S.g==="m"?"f":"m";save();applyG();full();toast(S.g==="m"?"Les personnages te parlent maintenant comme à un homme.":"Les personnages te parlent maintenant comme à une femme.");return}
   if(b.dataset.k!=null&&b.classList.contains("stop")){S.ep=+b.dataset.k;S.step=S.done[S.ep]!=null?E[S.ep].L.length:0;cur={said:"",res:null,tries:0};save();full();return}
   if(b.dataset.fr!=null){b.closest(".b").classList.toggle("show");return}
   if(b.dataset.say!=null){speak(E[S.ep].L[+b.dataset.say][2]);return}
@@ -318,7 +323,7 @@ function sky(){
   h+=hill(240,10,"#b57458",200)+houses(244,10,200,"#faf3ea","#e2cdb3",44);
   $("sky").innerHTML=h;
 }
-sky();full();
+applyG();sky();full();
 }
 </script>
 </body>
