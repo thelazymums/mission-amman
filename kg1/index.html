@@ -370,7 +370,7 @@ function cardView(){
   m.style.setProperty("--c",col);
   const r=cur&&cur.res;
   m.innerHTML=(S.mode==="week"?filters():"")+`
-  <div class="nav"><button class="arrow" id="prev" aria-label="Carte précédente" ${pos?"":"disabled"}>←</button><div class="bar"><i style="width:${Math.round(pos/deck.length*100)}%"></i></div><button class="arrow" id="next" aria-label="Carte suivante" ${pos<deck.length-1?"":"disabled"}>→</button></div>
+  <div class="nav"><button class="arrow" id="first" aria-label="Revenir à la première carte" ${pos?"":"disabled"}>⇤</button><button class="arrow" id="prev" aria-label="Carte précédente" ${pos?"":"disabled"}>←</button><div class="bar"><i style="width:${Math.round(pos/deck.length*100)}%"></i></div><button class="arrow" id="next" aria-label="Carte suivante" ${pos<deck.length-1?"":"disabled"}>→</button></div>
   <article class="card">
     <div class="tag"><span>${SUB[c.s][0]} · semaine ${c.w}</span><span>${pos+1} / ${deck.length}</span></div>
     <div class="vis">${visual(c.v)}</div>
@@ -427,6 +427,7 @@ document.addEventListener("click",ev=>{
     case"show":cur=Object.assign(cur||{},{open:true});cardView();break;
     case"yes":case"no":{const ok=b.id==="yes";S.kid[c.id]=ok?1:0;if(ok)S.kidPts++;res.push({c,ok});save();pos++;cur=null;render();window.scrollTo(0,0);break}
     case"again":restart();break;
+    case"first":pos=0;cur=null;cardView();break;
     case"prev":case"next":pos=Math.max(0,Math.min(deck.length-1,pos+(b.id==="next"?1:-1)));cur=null;cardView();break;
     case"mic":mic(b,c);break;
     case"tgo":
